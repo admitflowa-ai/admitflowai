@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdmitFlow AI for Real Estate — 5-Min Lead Qualification & Site Visit Engine</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .calc-box {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 22px; }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .calc-result { background: var(--navy); color: white; padding: 30px; border-radius: 14px; }
+    .calc-result span { font-size: 12px; color: #93c5fd; font-weight: 700; letter-spacing: 1px; }
+    .calc-result h3 { font-family: 'Manrope', sans-serif; font-size: 36px; color: #34d399; margin: 8px 0 16px; }
+    .calc-result p { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; }
+    .pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pilot-card { padding: 32px; border: 1px solid var(--border); border-radius: 14px; background: white; }
+    .pilot-card.featured { border: 2px solid var(--blue); box-shadow: 0 20px 50px #2563eb15; }
+    .pilot-card ul { list-style: none; margin: 20px 0 28px; }
+    .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    @media (max-width: 850px) { .calc-box, .pilot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">A</span>
+        <span>AdmitFlow <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">← All Industries</a>
+        <a href="#calculator">Site-Visit Calculator</a>
+        <a href="#pilot">7-Day Free Pilot</a>
+        <a href="#security">Data Security</a>
+      </nav>
+      <a href="https://wa.me" target="_blank" class="nav-cta">
+        Claim Real Estate Pilot ↗
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          FOR BUILDERS, CHANNEL PARTNERS &amp; BROKERS
+        </div>
+        <h1>Turn Property Enquiries Into <span>Confirmed Site Visits.</span></h1>
+        <p class="hero-description">
+          65% of property portal &amp; Meta leads go cold because brokers call hours later. AdmitFlow AI engages buyers on WhatsApp in <strong>60 seconds</strong>, qualifies budget &amp; location in <strong>5 minutes</strong>, and books confirmed weekend site visits.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me" target="_blank" class="btn btn-primary">
+            Start Free 7-Day Dead-Lead Pilot ↗
+          </a>
+          <a href="#calculator" class="btn btn-secondary">Calculate Commission Leakage</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ Budget &amp; BHK Pre-Qualification</span>
+          <span>✓ Signed NDA &amp; Masked Numbers</span>
+          <span>✓ Old Property Data Reactivation</span>
+        </div>
+      </div>
+
+      <!-- Real Estate Command Center Card -->
+      <div class="dashboard-card">
+        <div class="dashboard-top">
+          <div>
+            <span class="dashboard-label">REAL ESTATE REVENUE DESK</span>
+            <h3>Site Visit &amp; Pipeline Velocity</h3>
+          </div>
+          <span class="live-indicator">● Active Desk</span>
+        </div>
+        <div class="dashboard-stats">
+          <div class="stat-box">
+            <span>Leads Qualified &lt;5m</span>
+            <strong>97.8%</strong>
+            <small>Zero junk site visits</small>
+          </div>
+          <div class="stat-box">
+            <span>Weekend Site Visits</span>
+            <strong>28</strong>
+            <small>Confirmed via WhatsApp</small>
+          </div>
+        </div>
+        <div class="insight-row">
+          <div class="insight-icon">⌂</div>
+          <div>
+            <strong>Dead Inventory Reactivation Active</strong>
+            <small>19 old 3BHK &amp; commercial enquiries from last quarter re-engaged for Sunday visits.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Real Estate Calculator -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">BROKERAGE &amp; REVENUE LEAKAGE CALCULATOR</div>
+        <h2>See how much commission you lose to <span>unfollowed property leads.</span></h2>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <label>Monthly Property Enquiries <span id="leadsVal">300</span></label>
+            <input type="range" id="leadsInput" min="50" max="2000" step="25" value="300" />
+          </div>
+          <div class="slider-group">
+            <label>Average Brokerage / Margin Per Deal (₹) <span id="ticketVal">₹1,50,000</span></label>
+            <input type="range" id="ticketInput" min="50000" max="1000000" step="25000" value="150000" />
+          </div>
+          <p style="font-size: 12px; color: var(--muted);">
+            *Even a 1% improvement in lead-to-closure conversion adds lakhs in monthly brokerage without extra ad spend.
+          </p>
+        </div>
+
+        <div class="calc-result">
+          <span>ESTIMATED EXTRA COMMISSION / MONTH</span>
+          <h3 id="recoveredOutput">₹4,50,000</h3>
+          <p>Our dedicated calling desk filters out time-passers and sends only budget-verified buyers for your site visits.</p>
+          <a href="https://wa.me" target="_blank" class="btn btn-light">
+            Recover Lost Deals Now ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Risk Pilot & Pricing -->
+  <section class="section industries-section" id="pilot">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">ZERO-RISK PARTNERSHIP</div>
+        <h2>Test our qualification desk on <span>old property leads first.</span></h2>
+      </div>
+
+      <div class="pilot-grid">
+        <div class="pilot-card featured">
+          <span class="eyebrow">STEP 1: PROVE RESULTS FIRST</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">7-Day Dead Data Pilot</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Test our speed-to-lead calling on your old unclosed enquiries with zero upfront risk.</p>
+          <ul>
+            <li>✓ <strong>₹0 Service Fee &amp; ₹0 Ad Spend</strong> required</li>
+            <li>✓ Share <strong>50 old enquiries</strong> under signed legal NDA</li>
+            <li>✓ Budget, timeline &amp; location qualification calls</li>
+            <li>✓ Confirmed site visits scheduled for your sales team</li>
+          </ul>
+          <a href="https://wa.me" target="_blank" class="btn btn-primary" style="width: 100%;">
+            Book 7-Day Free Pilot on WhatsApp ↗
+          </a>
+        </div>
+
+        <div class="pilot-card">
+          <span class="eyebrow">STEP 2: FULL OUTSOURCED REVENUE DESK</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">Complete Real Estate Growth Engine</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">End-to-end Meta/Google lead generation, 5-min calling, and site-visit reminders.</p>
+          <ul>
+            <li>✓ High-intent project campaigns (Residential &amp; Commercial)</li>
+            <li>✓ 5-Minute Speed-to-Lead pre-sales calling desk</li>
+            <li>✓ WhatsApp project brochure &amp; location auto-dispatch</li>
+            <li>✓ Live CRM dashboard with call recordings &amp; team tracking</li>
+          </ul>
+          <a href="https://wa.me" target="_blank" class="btn btn-secondary" style="width: 100%;">
+            Schedule Strategy Call ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Security & Trust -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">BROKERAGE DATA SECURITY</div>
+        <h2>Your buyer database stays <span>100% protected from poaching.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Signed Legal NDA</h3>
+          <p>Strict legal confidentiality agreement protecting your project leads and investor contacts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👁️</div>
+          <h3>Masked Buyer Numbers</h3>
+          <p>Callers use click-to-call with masked digits—preventing unauthorized copying or leakage.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚫</div>
+          <h3>Zero Export Lock</h3>
+          <p>CSV/Excel download options are completely disabled for all calling agents.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏢</div>
+          <h3>In-House CRM Access</h3>
+          <p>We can work directly inside your existing CRM or restricted Google Sheet workspace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a href="index.html" class="brand footer-brand">
+          <span class="brand-mark">A</span>
+          <span>AdmitFlow <span class="brand-ai">AI</span></span>
+        </a>
+        <p>Outsourced Revenue Operations &amp; AI Conversion System for Real Estate Builders, Channel Partners &amp; Advisory Firms.</p>
+      </div>
+      <div class="footer-contact">
+        <strong>Direct Contact</strong>
+        <a href="mailto:info@admitflowai.in">info@admitflowai.in</a>
+        <a href="tel:+919643890962">+91 96438 90962</a>
+        <span>Noida &amp; Ghaziabad, NCR, India</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AdmitFlow AI. All rights reserved.</span>
+      <span>Founded by Javed Khan</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const leadsInput = document.getElementById('leadsInput');
+    const ticketInput = document.getElementById('ticketInput');
+    const leadsVal = document.getElementById('leadsVal');
+    const ticketVal = document.getElementById('ticketVal');
+    const recoveredOutput = document.getElementById('recoveredOutput');
+
+    function updateCalc() {
+      const leads = Number(leadsInput.value);
+      const ticket = Number(ticketInput.value);
+      const recovered = Math.round(leads * 0.01 * ticket);
+      leadsVal.textContent = leads;
+      ticketVal.textContent = '₹' + ticket.toLocaleString('en-IN');
+      recoveredOutput.textContent = '₹' + recovered.toLocaleString('en-IN');
+    }
+
+    if (leadsInput && ticketInput) {
+      leadsInput.addEventListener('input', updateCalc);
+      ticketInput.addEventListener('input', updateCalc);
+    }
+  </script>
+</body>
+</html>

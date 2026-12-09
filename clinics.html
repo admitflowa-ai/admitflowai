@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdmitFlow AI for Clinics — Multi-Branch Patient Conversion & Recovery OS</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .calc-box {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 22px; }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .calc-result {
+      background: var(--navy);
+      color: white;
+      padding: 30px;
+      border-radius: 14px;
+    }
+    .calc-result span { font-size: 12px; color: #93c5fd; font-weight: 700; letter-spacing: 1px; }
+    .calc-result h3 { font-family: 'Manrope', sans-serif; font-size: 36px; color: #34d399; margin: 8px 0 16px; }
+    .calc-result p { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; }
+    .pilot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .pilot-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+    .pilot-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: 0 20px 50px #2563eb15;
+    }
+    .pilot-card ul { list-style: none; margin: 20px 0 28px; }
+    .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    @media (max-width: 850px) {
+      .calc-box, .pilot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">A</span>
+        <span>AdmitFlow <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">← All Industries</a>
+        <a href="#calculator">Leakage Calculator</a>
+        <a href="#pilot">7-Day Free Pilot</a>
+        <a href="#security">Data Security</a>
+      </nav>
+      <a href="https://wa.me." target="_blank" class="nav-cta">
+        Claim Free Clinic Pilot ↗
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          FOR DENTAL, SKIN, HAIR &amp; IVF CLINICS
+        </div>
+        <h1>Fill Your Clinic Chairs Without <span>Wasting Ad Spend.</span></h1>
+        <p class="hero-description">
+          Your receptionists are busy with walk-in patients—causing 45% of phone &amp; ad enquiries to slip away. AdmitFlow AI acts as your <strong>Outsourced Patient Conversion Desk</strong>: 60-second AI WhatsApp replies, 5-minute human calling, and old patient reactivation.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me." target="_blank" class="btn btn-primary">
+            Start Free 7-Day Dead-Data Pilot ↗
+          </a>
+          <a href="#calculator" class="btn btn-secondary">Calculate Lost Revenue</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ ₹0 Ad Spend Needed for Pilot</span>
+          <span>✓ Signed NDA Data Protection</span>
+          <span>✓ Multi-Branch HQ Control</span>
+        </div>
+      </div>
+
+      <!-- Clinic Command Center Card -->
+      <div class="dashboard-card">
+        <div class="dashboard-top">
+          <div>
+            <span class="dashboard-label">MULTI-BRANCH CLINIC HQ</span>
+            <h3>Patient Walk-In &amp; Recovery</h3>
+          </div>
+          <span class="live-indicator">● Live Clinic Desk</span>
+        </div>
+        <div class="dashboard-stats">
+          <div class="stat-box">
+            <span>New Enquiries Called &lt;5m</span>
+            <strong>98.6%</strong>
+            <small>Zero receptionist burden</small>
+          </div>
+          <div class="stat-box">
+            <span>Old Patients Reactivated</span>
+            <strong>38</strong>
+            <small>Confirmed clinic walk-ins</small>
+          </div>
+        </div>
+        <div class="insight-row">
+          <div class="insight-icon">✚</div>
+          <div>
+            <strong>High-Ticket Funnel Active</strong>
+            <small>12 Dental Implant &amp; Laser enquiries booked for this week across 2 branches.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Clinic Revenue Leakage Calculator -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">CLINIC REVENUE LEAKAGE CALCULATOR</div>
+        <h2>See how much revenue your clinic loses to <span>slow follow-ups.</span></h2>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <label>Monthly Patient Enquiries <span id="leadsVal">200</span></label>
+            <input type="range" id="leadsInput" min="50" max="1000" step="10" value="200" />
+          </div>
+          <div class="slider-group">
+            <label>Average Treatment Value (₹) <span id="ticketVal">₹15,000</span></label>
+            <input type="range" id="ticketInput" min="3000" max="100000" step="1000" value="15000" />
+          </div>
+          <p style="font-size: 12px; color: var(--muted);">
+            *Based on industry data showing 35% of clinic enquiries never receive a timely follow-up call within 15 minutes.
+          </p>
+        </div>
+
+        <div class="calc-result">
+          <span>ESTIMATED RECOVERABLE REVENUE / MONTH</span>
+          <h3 id="recoveredOutput">₹4,50,000</h3>
+          <p>By calling every enquiry within 5 minutes and reactivating unbooked patients, AdmitFlow AI turns missed leads into confirmed clinic visits.</p>
+          <a href="https://wa.me." target="_blank" class="btn btn-light">
+            Recover This Revenue Now ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Risk Pilot & Pricing -->
+  <section class="section industries-section" id="pilot">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">ZERO-RISK PARTNERSHIP</div>
+        <h2>Test our calling &amp; AI desk <span>before paying a rupee.</span></h2>
+      </div>
+
+      <div class="pilot-grid">
+        <div class="pilot-card featured">
+          <span class="eyebrow">STEP 1: PROVE RESULTS FIRST</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">7-Day Dead Database Pilot</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Ideal for single &amp; multi-branch clinics to test our conversion speed with zero risk.</p>
+          <ul>
+            <li>✓ <strong>₹0 Service Fee &amp; ₹0 Ad Budget</strong> required</li>
+            <li>✓ Share just <strong>50 old unbooked enquiries</strong> under signed NDA</li>
+            <li>✓ 60-sec AI WhatsApp + 5-min human follow-up calling</li>
+            <li>✓ Confirmed patient appointments booked on your calendar</li>
+          </ul>
+          <a href="https://wa.me." target="_blank" class="btn btn-primary" style="width: 100%;">
+            Book 7-Day Free Pilot on WhatsApp ↗
+          </a>
+        </div>
+
+        <div class="pilot-card">
+          <span class="eyebrow">STEP 2: FULL OUTSOURCED REVENUE DESK</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">Complete Clinic Growth Engine</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">End-to-end patient acquisition, calling, no-show recovery &amp; HQ dashboard.</p>
+          <ul>
+            <li>✓ High-intent Meta &amp; Google Lead Ads management</li>
+            <li>✓ Dedicated 5-Minute Speed-to-Lead Calling Desk</li>
+            <li>✓ Automated WhatsApp reminders &amp; No-Show recovery</li>
+            <li>✓ Multi-branch HQ dashboard with call recordings</li>
+          </ul>
+          <a href="tel:+919643890962" class="btn btn-secondary" style="width: 100%;">
+            Call Founder: +91 96438 90962
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Security & Trust -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">ENTERPRISE DATA PROTECTION</div>
+        <h2>Your patient database stays <span>100% locked and secure.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Signed Legal NDA</h3>
+          <p>Every pilot and partnership starts with a formal Non-Disclosure Agreement protecting your clinic's patient records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👁️</div>
+          <h3>Masked Phone Numbers</h3>
+          <p>Calling agents use click-to-call with masked digits—they never see or copy full patient mobile numbers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚫</div>
+          <h3>Zero Export Lock</h3>
+          <p>CSV/Excel download permissions are strictly blocked at the system level for all non-owner roles.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏥</div>
+          <h3>In-House Sandbox Option</h3>
+          <p>Prefer keeping data on your own sheet or CRM? Our team works directly inside your restricted workspace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a href="index.html" class="brand footer-brand">
+          <span class="brand-mark">A</span>
+          <span>AdmitFlow <span class="brand-ai">AI</span></span>
+        </a>
+        <p>Outsourced Patient Conversion &amp; Multi-Branch Revenue Operations System for Dental, Skin, Hair &amp; Fertility Clinics.</p>
+      </div>
+      <div class="footer-contact">
+        <strong>Direct Contact</strong>
+        <a href="mailto:info@admitflowai.in">info@admitflowai.in</a>
+        <a href="tel:+919643890962">+91 96438 90962</a>
+        <span>Noida &amp; Ghaziabad, NCR, India</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AdmitFlow AI. All rights reserved.</span>
+      <span>Founded by Javed Khan</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const leadsInput = document.getElementById('leadsInput');
+    const ticketInput = document.getElementById('ticketInput');
+    const leadsVal = document.getElementById('leadsVal');
+    const ticketVal = document.getElementById('ticketVal');
+    const recoveredOutput = document.getElementById('recoveredOutput');
+
+    function updateCalc() {
+      const leads = Number(leadsInput.value);
+      const ticket = Number(ticketInput.value);
+      const recovered = Math.round(leads * 0.15 * ticket);
+      leadsVal.textContent = leads;
+      ticketVal.textContent = '₹' + ticket.toLocaleString('en-IN');
+      recoveredOutput.textContent = '₹' + recovered.toLocaleString('en-IN');
+    }
+
+    if (leadsInput && ticketInput) {
+      leadsInput.addEventListener('input', updateCalc);
+      ticketInput.addEventListener('input', updateCalc);
+    }
+  </script>
+</body>
+</html>
