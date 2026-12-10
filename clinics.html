@@ -56,8 +56,31 @@
     }
     .pilot-card ul { list-style: none; margin: 20px 0 28px; }
     .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    .industry-details { background: #f8fbff; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .detail-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+    .detail-card span { display: block; margin-bottom: 9px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .detail-card h3 { margin-bottom: 8px; color: var(--navy); font-family: 'Manrope', sans-serif; font-size: 17px; }
+    .detail-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-item { padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+    .crm-preview { margin-top: 20px; padding: 18px; background: #f8fbff; border: 1px solid var(--border); border-radius: 12px; }
+    .crm-preview h4 { margin: 15px 0 8px; color: var(--navy); font-family: 'Manrope', sans-serif; }
+    .crm-rows { display: grid; gap: 8px; }
+    .crm-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; }
+    .crm-row span:last-child { color: var(--muted); text-align: right; }
+    .owner-report { margin-top: 12px; padding: 14px; background: var(--navy); border-radius: 10px; color: #fff; }
+    .owner-report strong { display: block; margin-bottom: 6px; color: #bfdbfe; font-size: 12px; }
+    .owner-report p { color: #e2e8f0; font-size: 12px; line-height: 1.7; }
+    .mockup-badge { display: inline-block; margin-top: 10px; padding: 5px 9px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; color: #1d4ed8; font-size: 11px; font-weight: 700; }
     @media (max-width: 850px) {
       .calc-box, .pilot-grid { grid-template-columns: 1fr; }
+      .detail-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .detail-grid, .service-grid { grid-template-columns: 1fr; }
+      .crm-row { flex-direction: column; }
+      .crm-row span:last-child { text-align: left; }
     }
   </style>
 </head>
@@ -71,13 +94,16 @@
         <span>AdmitFlow <span class="brand-ai">AI</span></span>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">← All Industries</a>
-        <a href="#calculator">Leakage Calculator</a>
-        <a href="#pilot">7-Day Free Pilot</a>
-        <a href="#security">Data Security</a>
+        <a href="index.html#platform">Revenue System</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Preview ↗</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Data Security</a>
       </nav>
-      <a href="https://wa.me." target="_blank" class="nav-cta">
-        Claim Free Clinic Pilot ↗
+      <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Free 7-Day Pilot ↗
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
     </div>
@@ -93,11 +119,11 @@
         </div>
         <h1>Fill Your Clinic Chairs Without <span>Wasting Ad Spend.</span></h1>
         <p class="hero-description">
-          Your receptionists are busy with walk-in patients—causing 45% of phone &amp; ad enquiries to slip away. AdmitFlow AI acts as your <strong>Outsourced Patient Conversion Desk</strong>: 60-second AI WhatsApp replies, 5-minute human calling, and old patient reactivation.
+          Founder-led by Javed Khan in Noida, AdmitFlow AI serves clinics in Noida &amp; Ghaziabad with a managed patient conversion desk and revenue CRM. We help teams respond promptly, follow up on missed calls, and re-engage old unbooked enquiries.
         </p>
         <div class="hero-actions">
-          <a href="https://wa.me." target="_blank" class="btn btn-primary">
-            Start Free 7-Day Dead-Data Pilot ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Free 7-Day Pilot on 50 Old Leads ↗
           </a>
           <a href="#calculator" class="btn btn-secondary">Calculate Lost Revenue</a>
         </div>
@@ -108,34 +134,54 @@
         </div>
       </div>
 
-      <!-- Clinic Command Center Card -->
+      <!-- Illustrative clinic CRM preview -->
       <div class="dashboard-card">
         <div class="dashboard-top">
           <div>
-            <span class="dashboard-label">MULTI-BRANCH CLINIC HQ</span>
-            <h3>Patient Walk-In &amp; Recovery</h3>
+            <span class="dashboard-label">CLINIC REVENUE CRM</span>
+            <h3>Patient Enquiry Follow-Up</h3>
           </div>
-          <span class="live-indicator">● Live Clinic Desk</span>
+          <span class="live-indicator">Sample Preview</span>
         </div>
-        <div class="dashboard-stats">
-          <div class="stat-box">
-            <span>New Enquiries Called &lt;5m</span>
-            <strong>98.6%</strong>
-            <small>Zero receptionist burden</small>
+        <span class="mockup-badge">Sample CRM Preview · Illustrative Data</span>
+        <div class="crm-preview">
+          <div class="crm-rows">
+            <div class="crm-row"><span>Dental implant consultation</span><span>+91 98114-XXXXX · Appointment follow-up</span></div>
+            <div class="crm-row"><span>IVF consultation</span><span>+91 98114-XXXXX · Callback requested</span></div>
+            <div class="crm-row"><span>Hair transplant enquiry</span><span>+91 98114-XXXXX · RNR retry scheduled</span></div>
           </div>
-          <div class="stat-box">
-            <span>Old Patients Reactivated</span>
-            <strong>38</strong>
-            <small>Confirmed clinic walk-ins</small>
-          </div>
-        </div>
-        <div class="insight-row">
-          <div class="insight-icon">✚</div>
-          <div>
-            <strong>High-Ticket Funnel Active</strong>
-            <small>12 Dental Implant &amp; Laser enquiries booked for this week across 2 branches.</small>
+          <div class="owner-report">
+            <strong>Sample 8:00 PM Daily Owner Report · Illustrative Data</strong>
+            <p>Enquiries assigned: 18 · Follow-ups completed: 14<br />Appointments requested: 4 · Callbacks pending: 3<br />Next step: review pending callbacks with clinic team.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section industry-details" id="platform">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">CLINIC REVENUE LEAKS</div>
+        <h2>Three places patient enquiries <span>commonly get missed.</span></h2>
+        <p>We bring follow-up ownership and visibility to high-value clinic enquiries without promising a particular conversion outcome.</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card"><span>LEAK 01</span><h3>Missed calls during busy hours</h3><p>Reception is serving walk-ins while new calls and ad enquiries wait without a clear callback owner.</p></article>
+        <article class="detail-card"><span>LEAK 02</span><h3>Consultation not booked</h3><p>High-value treatment enquiries need a timely, informed next step; a generic response can leave the patient undecided.</p></article>
+        <article class="detail-card"><span>LEAK 03</span><h3>Unbooked and no-show patients</h3><p>Old enquiries, pending decisions, and missed appointments often receive inconsistent or no structured follow-up.</p></article>
+      </div>
+      <div class="section-heading" style="margin: 60px auto 30px;">
+        <div class="eyebrow">HIGH-TICKET CLINIC SERVICES</div>
+        <h2>Services we help convert into <span>consultations and appointments.</span></h2>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">Dental implants &amp; full-mouth rehabilitation</div>
+        <div class="service-item">IVF &amp; fertility consultations</div>
+        <div class="service-item">Hair transplant consultations</div>
+        <div class="service-item">Dermatology, skin &amp; laser packages</div>
+        <div class="service-item">Cosmetic dentistry &amp; smile makeovers</div>
+        <div class="service-item">Premium diagnostic &amp; specialist consultations</div>
       </div>
     </div>
   </section>
@@ -167,8 +213,8 @@
           <span>ESTIMATED RECOVERABLE REVENUE / MONTH</span>
           <h3 id="recoveredOutput">₹4,50,000</h3>
           <p>By calling every enquiry within 5 minutes and reactivating unbooked patients, AdmitFlow AI turns missed leads into confirmed clinic visits.</p>
-          <a href="https://wa.me." target="_blank" class="btn btn-light">
-            Recover This Revenue Now ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Discuss the Free 7-Day Pilot ↗
           </a>
         </div>
       </div>
@@ -194,8 +240,8 @@
             <li>✓ 60-sec AI WhatsApp + 5-min human follow-up calling</li>
             <li>✓ Confirmed patient appointments booked on your calendar</li>
           </ul>
-          <a href="https://wa.me." target="_blank" class="btn btn-primary" style="width: 100%;">
-            Book 7-Day Free Pilot on WhatsApp ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            Book Free 7-Day Pilot on 50 Old Leads ↗
           </a>
         </div>
 
@@ -209,8 +255,8 @@
             <li>✓ Automated WhatsApp reminders &amp; No-Show recovery</li>
             <li>✓ Multi-branch HQ dashboard with call recordings</li>
           </ul>
-          <a href="tel:+919643890962" class="btn btn-secondary" style="width: 100%;">
-            Call Founder: +91 96438 90962
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Ask Founder About the Free Pilot ↗
           </a>
         </div>
       </div>

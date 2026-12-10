@@ -35,7 +35,31 @@
     .pilot-card.featured { border: 2px solid var(--blue); box-shadow: 0 20px 50px #2563eb15; }
     .pilot-card ul { list-style: none; margin: 20px 0 28px; }
     .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
-    @media (max-width: 850px) { .calc-box, .pilot-grid { grid-template-columns: 1fr; } }
+    .industry-details { background: #f8fbff; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .detail-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+    .detail-card span { display: block; margin-bottom: 9px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .detail-card h3 { margin-bottom: 8px; color: var(--navy); font-family: 'Manrope', sans-serif; font-size: 17px; }
+    .detail-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-item { padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+    .crm-preview { margin-top: 20px; padding: 18px; background: #f8fbff; border: 1px solid var(--border); border-radius: 12px; }
+    .crm-rows { display: grid; gap: 8px; }
+    .crm-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; }
+    .crm-row span:last-child { color: var(--muted); text-align: right; }
+    .owner-report { margin-top: 12px; padding: 14px; background: var(--navy); border-radius: 10px; color: #fff; }
+    .owner-report strong { display: block; margin-bottom: 6px; color: #bfdbfe; font-size: 12px; }
+    .owner-report p { color: #e2e8f0; font-size: 12px; line-height: 1.7; }
+    .mockup-badge { display: inline-block; margin-top: 10px; padding: 5px 9px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; color: #1d4ed8; font-size: 11px; font-weight: 700; }
+    @media (max-width: 850px) {
+      .calc-box, .pilot-grid { grid-template-columns: 1fr; }
+      .detail-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .detail-grid, .service-grid { grid-template-columns: 1fr; }
+      .crm-row { flex-direction: column; }
+      .crm-row span:last-child { text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -48,13 +72,16 @@
         <span>AdmitFlow <span class="brand-ai">AI</span></span>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">← All Industries</a>
-        <a href="#calculator">Payout Calculator</a>
-        <a href="#pilot">7-Day Free Pilot</a>
-        <a href="#security">Data Security</a>
+        <a href="index.html#platform">Revenue System</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Preview ↗</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Data Security</a>
       </nav>
-      <a href="https://wa.me" target="_blank" class="nav-cta">
-        Claim Finance Pilot ↗
+      <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Free 7-Day Pilot ↗
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
     </div>
@@ -70,11 +97,11 @@
         </div>
         <h1>Turn Loan &amp; Policy Enquiries Into <span>Disbursed Deals.</span></h1>
         <p class="hero-description">
-          In finance, borrowers apply to 3 advisors at once—whoever calls first wins the file. AdmitFlow AI delivers <strong>60-second AI WhatsApp document checklists</strong> and <strong>5-minute eligibility calling</strong> so your advisors close more files every week.
+          Founder-led by Javed Khan in Noida, AdmitFlow AI serves finance teams in Noida &amp; Ghaziabad with a managed lead conversion desk and revenue CRM. We help organize borrower enquiries, eligibility follow-ups, document requests, and consultation hand-offs.
         </p>
         <div class="hero-actions">
-          <a href="https://wa.me" target="_blank" class="btn btn-primary">
-            Start Free 7-Day Dead-Data Pilot ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Free 7-Day Pilot on 50 Old Leads ↗
           </a>
           <a href="#calculator" class="btn btn-secondary">Calculate Payout Leakage</a>
         </div>
@@ -85,34 +112,54 @@
         </div>
       </div>
 
-      <!-- Finance Command Center Card -->
+      <!-- Illustrative finance CRM preview -->
       <div class="dashboard-card">
         <div class="dashboard-top">
           <div>
             <span class="dashboard-label">FINANCE REVENUE DESK</span>
-            <h3>Eligibility &amp; File Login Velocity</h3>
+            <h3>Borrower Enquiry Follow-Up</h3>
           </div>
-          <span class="live-indicator">● Active Desk</span>
+          <span class="live-indicator">Sample Preview</span>
         </div>
-        <div class="dashboard-stats">
-          <div class="stat-box">
-            <span>Leads Screened &lt;5m</span>
-            <strong>98.9%</strong>
-            <small>Zero cold borrower drop-offs</small>
+        <span class="mockup-badge">Sample CRM Preview · Illustrative Data</span>
+        <div class="crm-preview">
+          <div class="crm-rows">
+            <div class="crm-row"><span>Home loan enquiry</span><span>+91 98114-XXXXX · Eligibility callback</span></div>
+            <div class="crm-row"><span>Business loan enquiry</span><span>+91 98114-XXXXX · Documents requested</span></div>
+            <div class="crm-row"><span>Health insurance enquiry</span><span>+91 98114-XXXXX · Consultation follow-up</span></div>
           </div>
-          <div class="stat-box">
-            <span>Document-Ready Files</span>
-            <strong>54</strong>
-            <small>Sent to relationship managers</small>
-          </div>
-        </div>
-        <div class="insight-row">
-          <div class="insight-icon">₹</div>
-          <div>
-            <strong>Dormant Borrower Reactivation Active</strong>
-            <small>22 past home loan &amp; business loan enquiries re-qualified for balance transfer offers.</small>
+          <div class="owner-report">
+            <strong>Sample 8:00 PM Daily Owner Report · Illustrative Data</strong>
+            <p>Enquiries assigned: 16 · Follow-ups completed: 12<br />Consultations requested: 3 · Documents pending: 4<br />Next step: review open document requests with advisors.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section industry-details" id="platform">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">FINANCE REVENUE LEAKS</div>
+        <h2>Three follow-up gaps that can stall <span>a finance enquiry.</span></h2>
+        <p>We support enquiry handling and advisor hand-offs; eligibility and product decisions remain with your authorized finance professionals.</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card"><span>LEAK 01</span><h3>Delayed first contact</h3><p>Borrowers may contact several providers, while unassigned or late follow-up makes it harder to continue the conversation.</p></article>
+        <article class="detail-card"><span>LEAK 02</span><h3>Incomplete qualification details</h3><p>Loan purpose, requested amount, location, and broad eligibility details may be scattered across calls and messages.</p></article>
+        <article class="detail-card"><span>LEAK 03</span><h3>Document and callback drop-off</h3><p>Pending documents and missed calls can leave a suitable enquiry stalled without an agreed reminder or owner.</p></article>
+      </div>
+      <div class="section-heading" style="margin: 60px auto 30px;">
+        <div class="eyebrow">HIGH-VALUE FINANCE SERVICES</div>
+        <h2>Enquiries we help route to <span>qualified advisor conversations.</span></h2>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">Home loans &amp; loan against property</div>
+        <div class="service-item">Business &amp; MSME loans</div>
+        <div class="service-item">Loan balance transfer &amp; top-up</div>
+        <div class="service-item">Commercial property finance</div>
+        <div class="service-item">Life &amp; health insurance enquiries</div>
+        <div class="service-item">Wealth management consultations</div>
       </div>
     </div>
   </section>
@@ -144,8 +191,8 @@
           <span>ESTIMATED EXTRA PAYOUT / MONTH</span>
           <h3 id="recoveredOutput">₹4,80,000</h3>
           <p>Our calling desk pre-screens CIBIL, income, and loan requirement before handing hot files to your closing team.</p>
-          <a href="https://wa.me" target="_blank" class="btn btn-light">
-            Recover Lost Files Now ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Discuss the Free 7-Day Pilot ↗
           </a>
         </div>
       </div>
@@ -171,8 +218,8 @@
             <li>✓ Eligibility qualification + WhatsApp document checklist</li>
             <li>✓ Qualified consultations booked for your advisors</li>
           </ul>
-          <a href="https://wa.me" target="_blank" class="btn btn-primary" style="width: 100%;">
-            Book 7-Day Free Pilot on WhatsApp ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            Book Free 7-Day Pilot on 50 Old Leads ↗
           </a>
         </div>
 
@@ -186,8 +233,8 @@
             <li>✓ Automated WhatsApp KYC &amp; bank statement follow-ups</li>
             <li>✓ Centralized HQ dashboard with call recordings</li>
           </ul>
-          <a href="https://wa.me" target="_blank" class="btn btn-secondary" style="width: 100%;">
-            Schedule Strategy Call ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Ask About the Free 7-Day Pilot ↗
           </a>
         </div>
       </div>

@@ -35,7 +35,31 @@
     .pilot-card.featured { border: 2px solid var(--blue); box-shadow: 0 20px 50px #2563eb15; }
     .pilot-card ul { list-style: none; margin: 20px 0 28px; }
     .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
-    @media (max-width: 850px) { .calc-box, .pilot-grid { grid-template-columns: 1fr; } }
+    .industry-details { background: #f8fbff; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .detail-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+    .detail-card span { display: block; margin-bottom: 9px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .detail-card h3 { margin-bottom: 8px; color: var(--navy); font-family: 'Manrope', sans-serif; font-size: 17px; }
+    .detail-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-item { padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+    .crm-preview { margin-top: 20px; padding: 18px; background: #f8fbff; border: 1px solid var(--border); border-radius: 12px; }
+    .crm-rows { display: grid; gap: 8px; }
+    .crm-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; }
+    .crm-row span:last-child { color: var(--muted); text-align: right; }
+    .owner-report { margin-top: 12px; padding: 14px; background: var(--navy); border-radius: 10px; color: #fff; }
+    .owner-report strong { display: block; margin-bottom: 6px; color: #bfdbfe; font-size: 12px; }
+    .owner-report p { color: #e2e8f0; font-size: 12px; line-height: 1.7; }
+    .mockup-badge { display: inline-block; margin-top: 10px; padding: 5px 9px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; color: #1d4ed8; font-size: 11px; font-weight: 700; }
+    @media (max-width: 850px) {
+      .calc-box, .pilot-grid { grid-template-columns: 1fr; }
+      .detail-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .detail-grid, .service-grid { grid-template-columns: 1fr; }
+      .crm-row { flex-direction: column; }
+      .crm-row span:last-child { text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -48,13 +72,16 @@
         <span>AdmitFlow <span class="brand-ai">AI</span></span>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">← All Industries</a>
-        <a href="#calculator">Site-Visit Calculator</a>
-        <a href="#pilot">7-Day Free Pilot</a>
-        <a href="#security">Data Security</a>
+        <a href="index.html#platform">Revenue System</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Preview ↗</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Data Security</a>
       </nav>
-      <a href="https://wa.me" target="_blank" class="nav-cta">
-        Claim Real Estate Pilot ↗
+      <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Free 7-Day Pilot ↗
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
     </div>
@@ -70,11 +97,11 @@
         </div>
         <h1>Turn Property Enquiries Into <span>Confirmed Site Visits.</span></h1>
         <p class="hero-description">
-          65% of property portal &amp; Meta leads go cold because brokers call hours later. AdmitFlow AI engages buyers on WhatsApp in <strong>60 seconds</strong>, qualifies budget &amp; location in <strong>5 minutes</strong>, and books confirmed weekend site visits.
+          Founder-led by Javed Khan in Noida, AdmitFlow AI serves real estate teams in Noida &amp; Ghaziabad with a managed lead conversion desk and revenue CRM. We help teams qualify buyer needs, organize follow-ups, and coordinate site-visit requests.
         </p>
         <div class="hero-actions">
-          <a href="https://wa.me" target="_blank" class="btn btn-primary">
-            Start Free 7-Day Dead-Lead Pilot ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Free 7-Day Pilot on 50 Old Leads ↗
           </a>
           <a href="#calculator" class="btn btn-secondary">Calculate Commission Leakage</a>
         </div>
@@ -85,34 +112,54 @@
         </div>
       </div>
 
-      <!-- Real Estate Command Center Card -->
+      <!-- Illustrative real estate CRM preview -->
       <div class="dashboard-card">
         <div class="dashboard-top">
           <div>
             <span class="dashboard-label">REAL ESTATE REVENUE DESK</span>
-            <h3>Site Visit &amp; Pipeline Velocity</h3>
+            <h3>Buyer Enquiry Follow-Up</h3>
           </div>
-          <span class="live-indicator">● Active Desk</span>
+          <span class="live-indicator">Sample Preview</span>
         </div>
-        <div class="dashboard-stats">
-          <div class="stat-box">
-            <span>Leads Qualified &lt;5m</span>
-            <strong>97.8%</strong>
-            <small>Zero junk site visits</small>
+        <span class="mockup-badge">Sample CRM Preview · Illustrative Data</span>
+        <div class="crm-preview">
+          <div class="crm-rows">
+            <div class="crm-row"><span>Premium 3BHK residence</span><span>+91 98114-XXXXX · Budget qualified</span></div>
+            <div class="crm-row"><span>Commercial office space</span><span>+91 98114-XXXXX · Site visit requested</span></div>
+            <div class="crm-row"><span>Plotted development</span><span>+91 98114-XXXXX · RNR retry scheduled</span></div>
           </div>
-          <div class="stat-box">
-            <span>Weekend Site Visits</span>
-            <strong>28</strong>
-            <small>Confirmed via WhatsApp</small>
-          </div>
-        </div>
-        <div class="insight-row">
-          <div class="insight-icon">⌂</div>
-          <div>
-            <strong>Dead Inventory Reactivation Active</strong>
-            <small>19 old 3BHK &amp; commercial enquiries from last quarter re-engaged for Sunday visits.</small>
+          <div class="owner-report">
+            <strong>Sample 8:00 PM Daily Owner Report · Illustrative Data</strong>
+            <p>Enquiries assigned: 22 · Follow-ups completed: 17<br />Site visits requested: 5 · Callbacks pending: 4<br />Next step: confirm requested visit slots with sales team.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section industry-details" id="platform">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">REAL ESTATE REVENUE LEAKS</div>
+        <h2>Three gaps that can stall <span>a property enquiry.</span></h2>
+        <p>Our desk helps teams maintain an accountable follow-up path from first enquiry through a requested site visit.</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card"><span>LEAK 01</span><h3>Delayed first response</h3><p>Portal and campaign enquiries can cool while brokers are on site or managing active negotiations.</p></article>
+        <article class="detail-card"><span>LEAK 02</span><h3>Unqualified site visits</h3><p>Budget, preferred location, property type, and purchase timeline may not be captured consistently before visits.</p></article>
+        <article class="detail-card"><span>LEAK 03</span><h3>No follow-up after the visit</h3><p>Post-visit questions, family decisions, and financing steps can go untracked without a clear owner and next action.</p></article>
+      </div>
+      <div class="section-heading" style="margin: 60px auto 30px;">
+        <div class="eyebrow">HIGH-TICKET PROPERTY SERVICES</div>
+        <h2>Property enquiries we help move <span>toward a sales conversation.</span></h2>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">Premium 2, 3 &amp; 4 BHK residences</div>
+        <div class="service-item">Luxury villas &amp; independent floors</div>
+        <div class="service-item">Commercial office &amp; retail spaces</div>
+        <div class="service-item">Plotted developments</div>
+        <div class="service-item">Investment and pre-launch properties</div>
+        <div class="service-item">Industrial &amp; warehouse properties</div>
       </div>
     </div>
   </section>
@@ -144,8 +191,8 @@
           <span>ESTIMATED EXTRA COMMISSION / MONTH</span>
           <h3 id="recoveredOutput">₹4,50,000</h3>
           <p>Our dedicated calling desk filters out time-passers and sends only budget-verified buyers for your site visits.</p>
-          <a href="https://wa.me" target="_blank" class="btn btn-light">
-            Recover Lost Deals Now ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Discuss the Free 7-Day Pilot ↗
           </a>
         </div>
       </div>
@@ -171,8 +218,8 @@
             <li>✓ Budget, timeline &amp; location qualification calls</li>
             <li>✓ Confirmed site visits scheduled for your sales team</li>
           </ul>
-          <a href="https://wa.me" target="_blank" class="btn btn-primary" style="width: 100%;">
-            Book 7-Day Free Pilot on WhatsApp ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            Book Free 7-Day Pilot on 50 Old Leads ↗
           </a>
         </div>
 
@@ -186,8 +233,8 @@
             <li>✓ WhatsApp project brochure &amp; location auto-dispatch</li>
             <li>✓ Live CRM dashboard with call recordings &amp; team tracking</li>
           </ul>
-          <a href="https://wa.me" target="_blank" class="btn btn-secondary" style="width: 100%;">
-            Schedule Strategy Call ↗
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Ask About the Free 7-Day Pilot ↗
           </a>
         </div>
       </div>
