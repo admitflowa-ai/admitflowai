@@ -757,15 +757,7 @@ a {
   }
 }
 
-/* ===== Restored brand logo (original WhatsApp_Image_2026-08-05 removebg) ===== */
-.brand img.brand-logo {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: 50%;
-  flex: 0 0 auto;
-}
-.footer-brand img.brand-logo { width: 52px; height: 52px; }
+/* Brand mark (inline SVG) + sleek floating WhatsApp */
 .brand-mark {
   width: 36px;
   height: 36px;
@@ -777,7 +769,6 @@ a {
   font-size: 19px;
 }
 /* Executive contact actions */
-.header-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
 .btn-whatsapp {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
   padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
@@ -793,8 +784,8 @@ a {
 .btn-whatsapp svg, .btn-call svg, .floating-whatsapp svg { flex: 0 0 auto; }
 .floating-whatsapp {
   position: fixed; right: 22px; bottom: 22px; z-index: 999;
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 13px 18px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; padding: 0; border-radius: 50%;
   background: #25d366; color: #fff; font-size: 13px; font-weight: 800;
   box-shadow: 0 12px 30px rgba(18, 140, 70, .35); border: 1px solid #1eb85a;
 }
@@ -835,12 +826,12 @@ a {
 }
 @media (max-width: 950px) {
   .pillar-grid, .industry-grid-4 { grid-template-columns: 1fr 1fr; }
-  .header-actions .btn-call { display: none; }
+  
 }
 @media (max-width: 650px) {
   .pillar-grid, .industry-grid-4 { grid-template-columns: 1fr; }
   .floating-whatsapp { right: 14px; bottom: 14px; padding: 12px 15px; }
-  .header-actions .btn-whatsapp { padding: 10px 12px; font-size: 12px; }
+  
 }
 
 .hero-3pillars{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;color:var(--muted);font-size:14px;margin:18px 0 6px}
@@ -849,3 +840,15 @@ a {
 .footer-brands strong{color:var(--navy);font-family:'Manrope',sans-serif}
 .footer-brands a{color:var(--muted);font-size:13px}
 .footer-brands a:hover{color:var(--blue)}
+
+/* Clean single-row header */
+.nav-wrap { flex-wrap: nowrap; }
+.brand-mark-svg { flex: 0 0 auto; display: block; }
+.brand-word { white-space: nowrap; }
+.footer-brands a, .footer-bottom a { white-space: nowrap; }
+/* ROI audit section (index) */
+.roi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.roi-panel { margin-top: 26px; }
+.roi-cta { margin-top: 18px; background: #fff; color: #0b1730; }
+@media (max-width: 950px) { .roi-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 650px) { .roi-grid { grid-template-columns: 1fr; } .floating-whatsapp svg { width: 26px; height: 26px; } }

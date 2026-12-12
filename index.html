@@ -25,8 +25,8 @@
   <meta name="twitter:description" content="Not just a CRM tool: Managed Calling &amp; Follow-Up Desk (5-min SLA, 3-attempt recovery) + Zero-Disruption AI Revenue CRM + Marketing Spend vs Revenue ROI Audit.">
   <meta name="twitter:image" content="https://admitflowai.in/WhatsApp_Image_2026-08-05_at_12.15.49-removebg-preview.png">
 
-  <link rel="icon" href="WhatsApp_Image_2026-08-05_at_12.15.49-removebg-preview.png" type="image/png">
-  <link rel="apple-touch-icon" href="WhatsApp_Image_2026-08-05_at_12.15.49-removebg-preview.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1730'/%3E%3Cpath d='M20 6.5 31.5 33h-5.3L20 18.2 13.8 33H8.5Z' fill='white'/%3E%3Crect x='16.8' y='24.6' width='6.4' height='2.9' rx='1' fill='%232563eb'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1730'/%3E%3Cpath d='M20 6.5 31.5 33h-5.3L20 18.2 13.8 33H8.5Z' fill='white'/%3E%3Crect x='16.8' y='24.6' width='6.4' height='2.9' rx='1' fill='%232563eb'/%3E%3C/svg%3E">
 
   <meta name="theme-color" content="#0b1730">
 
@@ -318,21 +318,27 @@
       .navlinks a:not(.btn) { display: none; }
       .dashboard { transform: none; }
       .pillar-grid, .industry-grid-4, .hero-points { grid-template-columns: 1fr 1fr; }
-      .header-actions .btn-call { display: none; }
+      
     }
     /* Restored original brand logo + executive contact actions (light theme) */
     .logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
     .logo > span { color: var(--navy); }
     .logo > span span { color: var(--blue); }
-    .brand-logo { width: 46px; height: 46px; object-fit: contain; border-radius: 50%; flex: 0 0 auto; }
+    .brand-mark-svg { flex: 0 0 auto; display: block; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand .brand-logo { width: 54px; height: 54px; }
-    .header-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-    .btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 9px; background: #16a34a; color: #fff; border: 1px solid #16a34a; font-weight: 700; font-size: 13px; transition: .2s; }
+    .footer-brand .brand-mark-svg { width: 44px; height: 44px; }
+        .btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 9px; background: #16a34a; color: #fff; border: 1px solid #16a34a; font-weight: 700; font-size: 13px; transition: .2s; }
     .btn-whatsapp:hover { background: #15803d; transform: translateY(-2px); }
     .btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; padding: 12px 18px; border-radius: 9px; background: #fff; color: var(--navy); border: 1px solid var(--border); font-weight: 700; font-size: 13px; transition: .2s; }
     .btn-call:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
-    .floating-whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 999; display: inline-flex; align-items: center; gap: 9px; padding: 13px 18px; border-radius: 999px; background: #25d366; color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 12px 30px rgba(18,140,70,.35); border: 1px solid #1eb85a; }
+    .floating-whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 999; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 12px 30px rgba(18,140,70,.35); border: 1px solid #1eb85a; }
+    .floating-whatsapp svg { width: 27px; height: 27px; }
+    .brand-word { white-space: nowrap; }
+    .nav { flex-wrap: nowrap; }
+    .roi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .roi-panel { margin-top: 26px; }
+    .roi-cta { margin-top: 18px; background: #fff; color: #0b1730; }
+    @media(max-width:950px) { .roi-grid { grid-template-columns: 1fr 1fr; } }
     .floating-whatsapp:hover { background: #1eb85a; transform: translateY(-2px); }
     .hero-points { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 22px; max-width: 620px; }
     .hero-point { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--blue); border-radius: 10px; padding: 12px 13px; font-size: 12px; color: var(--muted); }
@@ -362,8 +368,8 @@
 
     @media(max-width:560px) {
       section { padding: 60px 0; }
-      .industry-grid, .feature-grid, .steps-grid, .footer-grid, .pillar-grid, .industry-grid-4, .hero-points { grid-template-columns: 1fr; }
-      .floating-whatsapp { right: 14px; bottom: 14px; padding: 12px 15px; }
+      .industry-grid, .feature-grid, .steps-grid, .footer-grid, .pillar-grid, .industry-grid-4, .hero-points, .roi-grid { grid-template-columns: 1fr; }
+      .floating-whatsapp { right: 14px; bottom: 14px; width: 54px; height: 54px; }
       h1 { letter-spacing: -1.5px; }
       .calculator { padding: 20px; }
       nav { min-height: 66px; }
@@ -373,23 +379,18 @@
 </head>
 
 <body>
-  <div class="topbar">Business Revenue Intelligence for Growing Teams · <a href="tel:+919643890962" style="color:#fff;text-decoration:underline">Call +91 96438 90962</a></div>
 
   <header>
     <div class="container">
       <nav>
-        <a class="logo" href="index.html"><img class="brand-logo" src="WhatsApp_Image_2026-08-05_at_12.15.49-removebg-preview.png" alt="AdmitFlow AI logo"><span>AdmitFlow<span> AI</span></span></a>
+        <a class="logo" href="index.html"><svg class="brand-mark-svg" width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="10" fill="#0b1730"/><path d="M20 6.5 31.5 33h-5.3L20 18.2 13.8 33H8.5Z" fill="#ffffff"/><rect x="16.8" y="24.6" width="6.4" height="2.9" rx="1" fill="#2563eb"/></svg><span class="brand-word">AdmitFlow<span> AI</span></span></a>
         <div class="navlinks">
-          <a href="#platform">Platform</a>
+          <a href="#deliver">What We Deliver</a>
           <a href="#industries">Industries</a>
+          <a href="#roi-audit">Marketing ROI</a>
           <a href="#how-it-works">How It Works</a>
           <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Demo ↗</a>
-          <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">Client Login ↗</a>
-          <a class="btn" href="#contact">Book a Demo</a>
-        </div>
-        <div class="header-actions">
-          <a class="btn-call" href="tel:+919643890962"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></svg>Call Us</a>
-          <a class="btn-whatsapp" href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20a%20Free%20Audit%20%2F%207-Day%20Pilot." target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.51 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.08 24l6.35-1.66a11.84 11.84 0 0 0 5.61 1.42h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.42ZM12.05 21.72h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.84 9.84 0 1 1 8.37 4.65Zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>WhatsApp Us</a>
+          <a class="btn nav-cta-main" href="#contact">Request Free Audit</a>
         </div>
       </nav>
     </div>
@@ -456,7 +457,7 @@
             <p>Our trained calling team works as your extended follow-up desk, so every enquiry gets a human response fast — even when your front desk is busy.</p>
             <ul>
               <li><strong>5-minute SLA</strong> — first call attempt within 5 minutes of every new lead</li>
-              <li><strong>3-attempt recovery</strong> — up to 3 call attempts on old &amp; unbooked leads</li>
+              <li><strong>3-attempt structured recovery</strong> — call + WhatsApp sequence on old &amp; unbooked leads until booked or closed</li>
               <li>Qualified, script-based calls in your business language</li>
               <li>Every outcome logged — connected, callback, booked, lost</li>
             </ul>
@@ -466,11 +467,13 @@
             <span class="pillar-num">PILLAR 2 · THE TECHNOLOGY</span>
             <h3>Zero-Disruption AI Revenue CRM</h3>
             <p>AI-powered revenue intelligence at <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">app.admitflowai.in</a> that works <strong>on top of your existing CRM and ads</strong> — no migration, no replacement, no disruption.</p>
+            <p style="margin-top:14px"><strong style="color:var(--navy)">4 role-based AI co-pilots:</strong></p>
             <ul>
-              <li>Flags overdue follow-ups &amp; high-intent leads going cold</li>
-              <li>Shows branch / team-wise enquiry-to-booking performance</li>
-              <li>Next-best-action hints for counsellors &amp; sales teams</li>
-              <li>Works alongside LeadSquared, Zoho, HubSpot, Excel or any CRM</li>
+              <li><strong>Telecaller Objection &amp; Script Assistant</strong> — live talking points for fee, timing and competitor objections</li>
+              <li><strong>Manager 5-Minute SLA Leakage Alert</strong> — flags any enquiry not called within 5 minutes, by team &amp; branch</li>
+              <li><strong>Daily 8:00 PM CEO WhatsApp Summary</strong> — today’s enquiries, callbacks, bookings &amp; leakage on WhatsApp</li>
+              <li><strong>AI Marketing &amp; SEO Growth Advisor</strong> — spend &amp; content recommendations tied to recorded revenue</li>
+              <li>Works alongside LeadSquared, Zoho, HubSpot, Excel or any existing CRM</li>
             </ul>
             <a class="pillar-link" href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">Open CRM Demo ↗</a>
           </article>
@@ -607,32 +610,39 @@
       </div>
     </section>
 
-    <section id="calculator">
+    <section id="roi-audit" class="soft">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Opportunity estimator</span>
-          <h2>Understand your potential enquiry leakage</h2>
-          <p>Use this simple calculator to explore how missed follow-ups could affect your business.</p>
+          <span class="eyebrow">Marketing Spend vs. Revenue ROI</span>
+          <h2>Marketing Spend vs. Revenue ROI &amp; Agency Accountability Audit</h2>
+          <p>We track every rupee you spend on Meta Ads, Google Ads and SEO against actual conversions — so you stop paying for clicks that never became customers.</p>
         </div>
-        <div class="calculator">
-          <div class="calc-row">
-            <label>Monthly enquiries <strong id="leadValue">500</strong></label>
-            <input id="leads" type="range" min="100" max="5000" step="100" value="500">
-          </div>
-          <div class="calc-row">
-            <label>Average value per conversion <strong id="valueValue">₹10,000</strong></label>
-            <input id="value" type="range" min="1000" max="100000" step="1000" value="10000">
-          </div>
-          <div class="calc-row">
-            <label>Estimated missed opportunity rate <strong id="rateValue">10%</strong></label>
-            <input id="rate" type="range" min="1" max="30" value="10">
-          </div>
-          <div class="calc-result">
-            <small>Illustrative value of opportunities potentially missed each month</small>
-            <strong id="result">₹5,00,000</strong>
-            <small>This is a scenario estimate, not guaranteed revenue recovery.</small>
-          </div>
-          <p class="disclaimer">Calculation = monthly enquiries × estimated missed opportunity rate × average conversion value. Actual results depend on lead quality, conversion rates, business processes and other factors.</p>
+        <div class="roi-grid">
+          <article class="card">
+            <div class="card-icon">🔍</div><h3>Meta Ads &amp; Google Ads vs. Revenue</h3>
+            <p>Spend is matched to recorded bookings and sales by campaign, audience and branch — not vanity click reports.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📈</div><h3>CPL &amp; CPA You Can Trust</h3>
+            <p>True cost-per-lead and cost-per-acquisition per channel, after follow-up leakage is exposed.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔎</div><h3>SEO Spend, Audited Too</h3>
+            <p>Organic enquiries are tracked to revenue, so retainers are judged on outcomes — not rankings alone.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🚨</div><h3>Follow-Up Leakage Exposed</h3>
+            <p>See how much paid-for demand died because no one called back in time — and who owns the fix.</p>
+          </article>
+        </div>
+        <div class="mini-panel roi-panel">
+          <h3>Your monthly accountability report answers:</h3>
+          <div class="task"><span>Which channel actually produced revenue this month?</span><span>Channel ROI</span></div>
+          <div class="task"><span>What did each real customer cost us (CPA)?</span><span>True CPA</span></div>
+          <div class="task"><span>How many paid leads were never called back?</span><span>Leakage</span></div>
+          <div class="task"><span>Did the agency deliver what it reported?</span><span>Verified</span></div>
+          <p style="font-size:12px;color:#b9c7dc;margin-top:14px">Free with the audit — we reconcile ad-platform numbers with your CRM outcomes before you scale spend.</p>
+          <a class="btn roi-cta" href="#contact">Request the Free ROI Audit →</a>
         </div>
       </div>
     </section>
@@ -645,7 +655,6 @@
           <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
             <a class="btn" href="#contact">Request a Platform Demo →</a>
             <a class="btn" href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Demo ↗</a>
-            <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;text-decoration:underline">Client Login ↗</a>
           </div>
         </div>
       </div>
@@ -657,8 +666,7 @@
           <span class="eyebrow">Free Audit / 7-Day Pilot</span>
           <h2 style="font-size:38px;color:#0b1730;margin:15px 0">See exactly where your leads &amp; ad spend are leaking.</h2>
           <p>Tell us about your business. We will audit your enquiry follow-up and marketing spend vs. revenue — and run a free 7-day calling pilot on your old unbooked leads.</p>
-          <p><strong>Call:</strong> <a href="tel:+919643890962" style="color:var(--blue);text-decoration:underline">+91 96438 90962</a></p>
-          <p><strong>WhatsApp:</strong> <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20a%20Free%20Audit%20%2F%207-Day%20Pilot." target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">Chat with us instantly</a></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><a class="btn-call" href="tel:+919643890962">Call +91 96438 90962</a><a class="btn-whatsapp" href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20a%20Free%20Audit%20%2F%207-Day%20Pilot." target="_blank" rel="noopener noreferrer">WhatsApp Us</a></div>
           <p><strong>Email:</strong> info@admitflowai.in</p>
           <p><strong>Location:</strong> Noida, India</p>
           <p><strong>Website:</strong> admitflowai.in</p>
@@ -701,7 +709,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img class="brand-logo" src="WhatsApp_Image_2026-08-05_at_12.15.49-removebg-preview.png" alt="AdmitFlow AI logo">
+            <svg class="brand-mark-svg" width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="10" fill="#0b1730"/><path d="M20 6.5 31.5 33h-5.3L20 18.2 13.8 33H8.5Z" fill="#ffffff"/><rect x="16.8" y="24.6" width="6.4" height="2.9" rx="1" fill="#2563eb"/></svg>
             <h3 style="font-size:23px">AdmitFlow AI</h3>
           </div>
           <p style="margin-top:12px;max-width:360px">Managed Calling &amp; Follow-Up Desk + Zero-Disruption AI Revenue CRM + Marketing Spend vs. Revenue ROI Audit — a complete 3-pillar revenue service, not just a CRM tool.</p>
@@ -722,35 +730,15 @@
           <a href="mailto:info@admitflowai.in">Email us</a>
           <a href="#contact">Request Free Audit / 7-Day Pilot</a>
           <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Demo ↗</a>
-          <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">Client Login ↗</a>
         </div>
       </div>
-      <div class="copyright">© <span id="year"></span> AdmitFlow AI. All rights reserved. | Built in India.</div>
+      <a href="about.html">About Us</a><a href="privacy.html">Privacy Policy &amp; Data Protection</a><div class="copyright">© <span id="year"></span> AdmitFlow AI. All rights reserved. | Built in India.</div>
     </div>
   </footer>
 
-  <a class="floating-whatsapp" href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20a%20Free%20Audit%20%2F%207-Day%20Pilot." target="_blank" rel="noopener noreferrer" aria-label="Chat with AdmitFlow AI on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.51 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.08 24l6.35-1.66a11.84 11.84 0 0 0 5.61 1.42h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.42ZM12.05 21.72h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.84 9.84 0 1 1 8.37 4.65Zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>WhatsApp Us</a>
+  <a class="floating-whatsapp" href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20a%20Free%20Audit%20%2F%207-Day%20Pilot." target="_blank" rel="noopener noreferrer" aria-label="Chat with AdmitFlow AI on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.51 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.08 24l6.35-1.66a11.84 11.84 0 0 0 5.61 1.42h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.42ZM12.05 21.72h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.84 9.84 0 1 1 8.37 4.65Zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg></a>
 
   <script>
-    const leads = document.getElementById('leads');
-    const value = document.getElementById('value');
-    const rate = document.getElementById('rate');
-
-    function updateCalculator() {
-      const l = Number(leads.value);
-      const v = Number(value.value);
-      const r = Number(rate.value);
-      document.getElementById('leadValue').textContent = l.toLocaleString('en-IN');
-      document.getElementById('valueValue').textContent = '₹' + v.toLocaleString('en-IN');
-      document.getElementById('rateValue').textContent = r + '%';
-      const result = l * v * r / 100;
-      document.getElementById('result').textContent =
-        '₹' + Math.round(result).toLocaleString('en-IN');
-    }
-
-    [leads, value, rate].forEach(input => input.addEventListener('input', updateCalculator));
-    updateCalculator();
-
     document.getElementById('year').textContent = new Date().getFullYear();
 
     document.getElementById('demoForm').addEventListener('submit', function(event) {
