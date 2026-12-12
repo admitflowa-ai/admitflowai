@@ -1,1931 +1,636 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AdmitFlow AI — AI Revenue Intelligence for Education & Admissions Teams. Keep your existing CRM. Add an AI intelligence layer." />
-  <title>AdmitFlow AI | Enrollment Revenue Intelligence</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdmitFlow AI | Lead Management &amp; Follow-Up CRM for Businesses in Noida, NCR &amp; India</title>
+  <meta name="description" content="AdmitFlow AI is a Business Revenue Intelligence platform for healthcare, education and real estate teams in Noida, Ghaziabad, NCR and across India. Track enquiries, improve follow-ups, monitor CPL and CPA, and audit marketing spend against recorded revenue outcomes.">
+  <link rel="canonical" href="https://admitflowai.in/">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AdmitFlow AI">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="AdmitFlow AI | Lead Management &amp; Follow-Up CRM for Businesses in Noida, NCR &amp; India">
+  <meta property="og:description" content="AdmitFlow AI is a Business Revenue Intelligence platform for healthcare, education and real estate teams in Noida, Ghaziabad, NCR and across India. Track enquiries, improve follow-ups, monitor CPL and CPA, and audit marketing spend against recorded revenue outcomes.">
+  <meta property="og:url" content="https://admitflowai.in/">
+  <meta property="og:image" content="https://admitflowai.in/logo.jpeg">
+  <meta property="og:image:alt" content="AdmitFlow AI logo">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AdmitFlow AI | Lead Management &amp; Follow-Up CRM for Businesses in Noida, NCR &amp; India">
+  <meta name="twitter:description" content="AdmitFlow AI is a Business Revenue Intelligence platform for healthcare, education and real estate teams in Noida, Ghaziabad, NCR and across India. Track enquiries, improve follow-ups, monitor CPL and CPA, and audit marketing spend against recorded revenue outcomes.">
+  <meta name="twitter:image" content="https://admitflowai.in/logo.jpeg">
+
+  <link rel="icon" href="logo.jpeg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="footer-logo-small.png">
+
+  <meta name="theme-color" content="#0b1730">
+
+  <!-- Structured data: Organization & ProfessionalService -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://admitflowai.in/#organization",
+        "name": "AdmitFlow AI",
+        "url": "https://admitflowai.in/",
+        "logo": "https://admitflowai.in/logo.jpeg",
+        "image": "https://admitflowai.in/logo.jpeg",
+        "email": "mailto:info@admitflowai.in",
+        "description": "Business Revenue Intelligence platform helping healthcare, education and real estate businesses in Noida, Ghaziabad, NCR and across India manage leads, improve follow-ups and identify missed revenue opportunities.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["Noida", "Ghaziabad", "NCR", "India"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@admitflowai.in",
+          "areaServed": "IN",
+          "availableLanguage": ["en"]
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://admitflowai.in/#business",
+        "name": "AdmitFlow AI",
+        "url": "https://admitflowai.in/",
+        "logo": "https://admitflowai.in/logo.jpeg",
+        "image": "https://admitflowai.in/logo.jpeg",
+        "email": "mailto:info@admitflowai.in",
+        "description": "Lead management, follow-up monitoring and marketing spend versus revenue ROI reporting for enquiry-driven businesses, including tracking of Meta Ads, Google Ads and SEO spend against recorded lead outcomes, CPL, CPA and follow-up leakage.",
+        "parentOrganization": { "@id": "https://admitflowai.in/#organization" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["Noida", "Ghaziabad", "NCR", "India"],
+        "knowsAbout": [
+          "Lead management",
+          "Follow-up monitoring",
+          "Business revenue intelligence",
+          "Marketing spend vs revenue ROI reporting",
+          "CPL and CPA reporting"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
-      --bg: #07111f;
-      --bg-soft: #0b1728;
-      --card: rgba(17, 31, 52, 0.78);
-      --card-strong: #101f35;
-      --text: #f5f8ff;
-      --muted: #9eacc0;
-      --line: rgba(255,255,255,.10);
-      --primary: #6d5dfc;
-      --primary-2: #8d7dff;
-      --cyan: #39d5ff;
-      --green: #39d98a;
-      --max: 1180px;
-      --radius: 20px;
+      --navy: #0b1730;
+      --blue: #2457e6;
+      --green: #10b981;
+      --text: #17243b;
+      --muted: #65738a;
+      --light: #f5f8fc;
+      --white: #ffffff;
+      --border: #e5eaf2;
+      --shadow: 0 18px 55px rgba(16, 35, 70, .09);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(109,93,252,.18), transparent 32%),
-        radial-gradient(circle at 85% 15%, rgba(57,213,255,.12), transparent 28%),
-        var(--bg);
+      font-family: Inter, Arial, sans-serif;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      background: var(--white);
     }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .container { width: min(1160px, 90%); margin: auto; }
+    .topbar {
+      background: var(--navy);
+      color: #dce6fa;
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 13px;
     }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: min(var(--max), calc(100% - 40px));
-      margin: auto;
-    }
-
-    .section {
-      padding: 100px 0;
-    }
-
-    .label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #a99fff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .label::before {
-      content: "";
-      width: 24px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--cyan));
-    }
-
-    h1, h2, h3 {
-      line-height: 1.08;
-      letter-spacing: -.035em;
-    }
-
-    h1 {
-      font-size: clamp(44px, 7vw, 78px);
-      max-width: 900px;
-    }
-
-    h2 {
-      font-size: clamp(34px, 5vw, 56px);
-      max-width: 820px;
-    }
-
-    h3 {
-      font-size: 23px;
-    }
-
-    p {
-      color: var(--muted);
-    }
-
-    .gradient {
-      background: linear-gradient(90deg, #ffffff, #9e94ff, #5ddfff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* NAV */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(7,17,31,.82);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
-
-    .nav {
-      min-height: 78px;
+    nav {
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-
     .logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
+      font-size: 23px;
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -.8px;
     }
-
-    .logo span {
-      margin-left: 10px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      white-space: nowrap;
-    }
-
-    .logo img {
-      width: 170px;
-      max-height: 58px;
-      object-fit: contain;
-    }
-
-    .navlinks {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 14px;
-      color: #c8d1df;
-    }
-
-    .navlinks a:hover {
-      color: white;
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: white !important;
-      font-weight: 750;
-    }
-
-    /* BUTTONS */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 30px;
-    }
+    .logo span { color: var(--blue); }
+    .navlinks { display: flex; align-items: center; gap: 27px; }
+    .navlinks a { font-size: 14px; font-weight: 600; color: #45536a; }
+    .navlinks a:hover { color: var(--blue); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 21px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      font-weight: 750;
-      transition: .2s ease;
+      padding: 13px 21px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      border: 1px solid var(--blue);
+      cursor: pointer;
+      transition: .2s;
     }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 9px 24px #2457e633; }
+    .btn-outline { background: white; color: var(--navy); border-color: var(--border); }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      border-color: transparent;
-      box-shadow: 0 12px 30px rgba(109,93,252,.25);
-    }
-
-    .btn.outline {
-      background: rgba(255,255,255,.03);
-    }
-
-    /* HERO */
     .hero {
-      min-height: 720px;
-      display: flex;
-      align-items: center;
-      padding: 100px 0 90px;
-    }
-
-
-
-
-    /* HOW IT WORKS VISUAL FLOW */
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      position: relative;
-      margin-top: 40px;
-    }
-
-    .flow-step {
-      position: relative;
-      min-height: 150px;
-      padding: 22px 18px;
-      background: linear-gradient(145deg, rgba(20,28,45,.96), rgba(10,16,29,.96));
-      border: 1px solid rgba(148,163,184,.16);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 18px 45px rgba(0,0,0,.18);
-    }
-
-    .flow-step:not(:last-child)::after {
-      content: "→";
-      position: absolute;
-      right: -13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #7dd3fc;
-      font-size: 18px;
-      font-weight: 700;
-      z-index: 2;
-    }
-
-    .flow-step span {
-      color: #7dd3fc;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-
-    .flow-step strong {
-      color: #fff;
-      font-size: 15px;
-      line-height: 1.35;
-    }
-
-    @media (max-width: 1000px) {
-      .flow {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .flow-step:not(:last-child)::after {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .flow {
-        grid-template-columns: 1fr;
-      }
-    }
-    /* LEAD RECOVERY VISUAL UPGRADE */
-    #recovery .card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(20,28,45,.96), rgba(10,16,29,.96));
-      border: 1px solid rgba(148,163,184,.16);
-      border-radius: 18px;
-      padding: 26px 22px;
-      box-shadow: 0 18px 45px rgba(0,0,0,.18);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-
-    #recovery .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #7dd3fc, rgba(125,211,252,0));
-    }
-
-    #recovery .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125,211,252,.32);
-      box-shadow: 0 24px 55px rgba(0,0,0,.24);
-    }
-
-    #recovery .card .icon {
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 22px;
-      border-radius: 12px;
-      background: rgba(125,211,252,.08);
-      border: 1px solid rgba(125,211,252,.18);
-      color: #7dd3fc;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    #recovery .card h3 {
-      color: #fff;
-      font-size: 17px;
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-
-    #recovery .card p {
-      color: rgba(226,232,240,.68);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    /* LEAD RECOVERY FLOW */
-    #recovery .recovery-flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      gap: 12px;
-      align-items: center;
-      margin: 34px 0 40px;
-    }
-
-    #recovery .recovery-flow-step {
-      min-height: 118px;
-      padding: 20px 18px;
-      background: linear-gradient(145deg, rgba(20,28,45,.96), rgba(10,16,29,.96));
-      border: 1px solid rgba(148,163,184,.16);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0,0,0,.16);
-    }
-
-    #recovery .recovery-flow-step span {
-      display: block;
-      margin-bottom: 16px;
-      color: #7dd3fc;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-
-    #recovery .recovery-flow-step strong {
-      display: block;
-      color: #fff;
-      font-size: 15px;
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-
-    #recovery .recovery-flow-step small {
-      display: block;
-      color: rgba(226,232,240,.62);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    #recovery .recovery-flow-arrow {
-      color: #7dd3fc;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 900px) {
-      #recovery .recovery-flow {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      #recovery .recovery-flow-arrow {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      #recovery .recovery-flow {
-        grid-template-columns: 1fr;
-      }
-    }
-    /* MANAGEMENT INTELLIGENCE FLOW */
-    .management-flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      gap: 12px;
-      align-items: center;
-      margin: 34px 0 42px;
-    }
-
-    .management-flow-step {
-      min-height: 118px;
-      padding: 20px 18px;
-      background: linear-gradient(145deg, rgba(20,28,45,.96), rgba(10,16,29,.96));
-      border: 1px solid rgba(148,163,184,.16);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0,0,0,.16);
-    }
-
-    .management-flow-step span {
-      display: block;
-      margin-bottom: 16px;
-      color: #7dd3fc;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-
-    .management-flow-step strong {
-      display: block;
-      color: #fff;
-      font-size: 15px;
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-
-    .management-flow-step small {
-      display: block;
-      color: rgba(226,232,240,.62);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .management-flow-arrow {
-      color: #7dd3fc;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 900px) {
-      .management-flow {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .management-flow-arrow {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .management-flow {
-        grid-template-columns: 1fr;
-      }
-    }
-    /* MANAGEMENT MINI DASHBOARD */
-    .management-dashboard {
-      margin: 34px 0 42px;
-      padding: 22px;
-      background: linear-gradient(145deg, rgba(20,28,45,.98), rgba(10,16,29,.98));
-      border: 1px solid rgba(148,163,184,.16);
-      border-radius: 20px;
-      box-shadow: 0 22px 55px rgba(0,0,0,.22);
-    }
-
-    .management-dashboard-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      gap: 16px;
-    }
-
-    .management-dashboard-head strong {
-      color: #fff;
-      font-size: 15px;
-    }
-
-    .management-dashboard-head span {
-      color: rgba(226,232,240,.55);
-      font-size: 11px;
-    }
-
-    .management-dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .management-dashboard-card {
-      padding: 18px;
-      background: rgba(15,23,42,.72);
-      border: 1px solid rgba(148,163,184,.12);
-      border-radius: 14px;
-    }
-
-    .management-dashboard-card small {
-      display: block;
-      color: rgba(226,232,240,.55);
-      font-size: 10px;
-      margin-bottom: 8px;
-    }
-
-    .management-dashboard-card strong {
-      display: block;
-      color: #fff;
-      font-size: 22px;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .management-dashboard-card span {
-      color: #7dd3fc;
-      font-size: 11px;
-    }
-
-    .management-dashboard-actions {
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .management-dashboard-action {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 13px 15px;
-      background: rgba(15,23,42,.58);
-      border: 1px solid rgba(148,163,184,.10);
-      border-radius: 12px;
-    }
-
-    .management-dashboard-action span {
-      color: rgba(226,232,240,.72);
-      font-size: 12px;
-    }
-
-    .management-dashboard-action b {
-      color: #7dd3fc;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 700px) {
-      .management-dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .management-dashboard-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .management-dashboard-action {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
-      }
-    }
-    /* CONTACT ACTIONS */
-    .contact-actions {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 0;
-    }
-
-    .contact-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 118px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(125,211,252,.22);
-      background: rgba(125,211,252,.07);
-      color: #7dd3fc !important;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all .2s ease;
-    }
-
-    .contact-action:hover {
-      background: rgba(125,211,252,.14);
-      border-color: rgba(125,211,252,.4);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 600px) {
-      .contact-actions {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-    .contact-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      margin-right: 7px;
-      font-size: 15px;
-      line-height: 1;
-    }
-    .contact-action {
-      color: #fff !important;
-    }
-
-    .contact-action:first-child .contact-icon {
-      color: #fff;
-    }
-
-    .contact-action:nth-child(2) .contact-icon {
-      color: #25D366;
-    }
-
-    .contact-icon svg {
-      display: block;
-    }
-    /* HERO DASHBOARD PREVIEW */
-    .hero-dashboard {
-      background: linear-gradient(145deg, rgba(20,28,45,.98), rgba(10,16,29,.98));
-      border: 1px solid rgba(148,163,184,.18);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 30px 80px rgba(0,0,0,.35);
-    }
-
-    .dashboard-top,
-    .panel-head,
-    .lead-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .dashboard-top {
-      color: #9aa9bd;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
-
-    .dashboard-top span:first-child {
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .dashboard-title {
-      color: #fff;
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .dashboard-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .dashboard-metrics > div {
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .dashboard-metrics small {
-      display: block;
-      color: #8998ad;
-      font-size: 10px;
-      margin-bottom: 8px;
-    }
-
-    .dashboard-metrics strong {
-      color: #fff;
-      font-size: 20px;
-    }
-
-    .dashboard-panel {
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 14px;
+      padding: 86px 0 78px;
+      background: radial-gradient(circle at 85% 15%, #e7efff 0, transparent 34%), linear-gradient(180deg,#fff,#f8faff);
       overflow: hidden;
     }
-
-    .panel-head {
-      padding: 13px 15px;
-      color: #9aa9bd;
-      font-size: 11px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .panel-head span:first-child {
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .lead-row {
-      padding: 14px 15px;
-      color: #c5cfdd;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-
-    .lead-row:last-child {
-      border-bottom: 0;
-    }
-
-    .lead-row b {
-      color: #7dd3fc;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    @media (max-width: 900px) {
-      .hero .container {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-copy {
-        max-width: 1000px;
-      }
-
-      .hero-dashboard {
-        max-width: 700px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .dashboard-metrics {
-        grid-template-columns: 1fr;
-      }
-    }
-    /* HERO VISUAL UPGRADE */
-    .hero .container {
+    .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
-      gap: 70px;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 55px;
       align-items: center;
     }
-    .hero-copy {
-      max-width: 1000px;
-    }
-
     .eyebrow {
-      display: inline-flex;
-      padding: 8px 13px;
-      border: 1px solid rgba(109,93,252,.35);
-      background: rgba(109,93,252,.08);
-      border-radius: 999px;
-      color: #c0b9ff;
+      display: inline-block;
+      background: #eaf0ff;
+      color: var(--blue);
+      padding: 7px 13px;
+      border-radius: 30px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: .12em;
-      margin-bottom: 25px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
     }
-
-    .hero h1 {
-      margin-bottom: 25px;
+    h1 {
+      font-size: clamp(39px, 5vw, 61px);
+      line-height: 1.09;
+      letter-spacing: -2.5px;
+      color: var(--navy);
+      margin: 22px 0;
     }
+    h1 span { color: var(--blue); }
+    .hero-copy { color: var(--muted); font-size: 17px; max-width: 570px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .trust-line { margin-top: 22px; color: #7a879a; font-size: 12px; }
 
-    .hero-text {
-      max-width: 760px;
-      font-size: 19px;
-      color: #b6c2d4;
+    .dashboard {
+      background: white;
+      border: 1px solid #e4eaf4;
+      border-radius: 18px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      transform: rotate(.5deg);
     }
-
-    .hero-note {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #78879c;
-    }
-
-    /* CARDS */
-    .grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-
-    .grid-3 {
-      grid-template-columns: repeat(3, minmax(0,1fr));
-    }
-
-    .card {
-      background: linear-gradient(145deg, rgba(20,36,59,.9), rgba(10,23,40,.78));
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    .card p {
-      margin-top: 12px;
-    }
-
-    .icon {
-      width: 44px;
-      height: 44px;
+    .dash-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+    .dash-head strong { color: var(--navy); }
+    .sample-tag { color: #64748b; background: #f1f5f9; border-radius: 20px; padding: 4px 9px; font-size: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .stat {
+      padding: 17px;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: rgba(109,93,252,.13);
-      border: 1px solid rgba(109,93,252,.25);
-      color: #b9b1ff;
-      font-weight: 900;
-      margin-bottom: 22px;
+      background: #fff;
     }
+    .stat small { display: block; color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; font-size: 27px; color: var(--navy); margin-top: 5px; }
+    .stat em { color: var(--green); font-style: normal; font-size: 11px; }
+    .dash-bottom { margin-top: 14px; padding: 16px; background: #f5f8ff; border-radius: 12px; }
+    .dash-bottom strong { font-size: 13px; }
+    .bar { height: 8px; background: #e1e8f5; border-radius: 10px; margin-top: 12px; overflow: hidden; }
+    .bar span { display: block; width: 68%; height: 100%; background: var(--blue); border-radius: 10px; }
 
-    /* PROBLEM */
-    .problem-intro {
-      max-width: 760px;
-      margin-top: 20px;
-      font-size: 18px;
-    }
+    section { padding: 82px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 42px; }
+    .section-head h2 { font-size: clamp(29px,4vw,42px); line-height: 1.2; color: var(--navy); letter-spacing: -1px; margin: 14px 0; }
+    .section-head p { color: var(--muted); }
+    .soft { background: var(--light); }
 
-    .problem-list {
-      margin-top: 38px;
-    }
-
-    .problem-list .card {
-      min-height: 190px;
-    }
-
-    /* PRODUCT */
-    .product-head {
-      margin-bottom: 50px;
-    }
-
-    .product-head p {
-      max-width: 760px;
-      margin-top: 20px;
-      font-size: 18px;
-    }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-top: 42px;
-    }
-
-    .flow-step {
-      padding: 22px 15px;
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.025);
-    }
-
-    .flow-step span {
-      display: block;
-      font-size: 12px;
-      color: #8493a8;
-      margin-bottom: 8px;
-    }
-
-    .flow-step strong {
-      font-size: 15px;
-    }
-
-    /* INTELLIGENCE */
-    .intel-card {
-      min-height: 260px;
-    }
-
-    .intel-card ul {
-      list-style: none;
-      margin-top: 18px;
-    }
-
-    .intel-card li {
-      color: #aab7ca;
-      margin: 10px 0;
-      padding-left: 19px;
-      position: relative;
-    }
-
-    .intel-card li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--green);
-      font-weight: 800;
-    }
-
-    /* MOCKUP */
-    .mockup {
-      margin-top: 55px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: #091526;
-      box-shadow: 0 30px 80px rgba(0,0,0,.25);
-    }
-
-    .mockup-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 17px;
-      border-bottom: 1px solid var(--line);
-      color: #b7c3d5;
-      font-size: 13px;
-    }
-
-    .mockup-grid {
+    .industry-grid, .feature-grid, .steps-grid {
       display: grid;
       grid-template-columns: repeat(3,1fr);
-      gap: 14px;
-      margin-top: 18px;
+      gap: 20px;
     }
-
-    .metric {
-      border: 1px solid var(--line);
+    .card {
+      background: white;
+      border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 20px;
-      background: rgba(255,255,255,.025);
+      padding: 27px;
+      transition: .2s;
     }
-
-    .metric small {
-      color: #8291a5;
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 13px;
+      display: grid; place-items: center;
+      background: #edf2ff; font-size: 23px; margin-bottom: 18px;
     }
+    .card h3 { font-size: 19px; color: var(--navy); margin-bottom: 9px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .card li { margin: 6px 0; }
 
-    .metric strong {
-      display: block;
-      margin-top: 7px;
-      font-size: 25px;
-    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; }
+    .split h2 { font-size: clamp(30px,4vw,43px); line-height: 1.2; color: var(--navy); margin: 15px 0; }
+    .split p { color: var(--muted); }
+    .check-list { list-style: none; margin-top: 22px; }
+    .check-list li { margin: 13px 0; color: #43516a; }
+    .check-list li:before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 10px; }
 
-    .illustrative {
-      color: #68788e;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    /* PRICING */
-    .pricing-card {
-      position: relative;
-      min-height: 390px;
-    }
-
-    .price {
-      font-size: 34px;
-      font-weight: 850;
-      margin: 20px 0 8px;
-    }
-
-    .pricing-card ul {
-      list-style: none;
-      margin-top: 25px;
-    }
-
-    .pricing-card li {
-      margin: 12px 0;
-      color: #aab7ca;
-    }
-
-    .pricing-card li::before {
-      content: "✓";
-      color: var(--green);
-      margin-right: 9px;
-    }
-
-    /* CTA */
-    .cta-box {
-      padding: 65px;
-      border-radius: 28px;
-      border: 1px solid rgba(109,93,252,.3);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(57,213,255,.12), transparent 30%),
-        radial-gradient(circle at 20% 80%, rgba(109,93,252,.15), transparent 35%),
-        #0b192c;
-      text-align: center;
-    }
-
-    .cta-box h2 {
-      margin: auto;
-    }
-
-    .cta-box p {
-      max-width: 680px;
-      margin: 20px auto 0;
-      font-size: 17px;
-    }
-
-    .cta-box .actions {
-      justify-content: center;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 60px 0 35px;
-      border-top: 1px solid var(--line);
-      background: #050d18;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 45px;
-    }
-
-    .footer-brand img {
-      height: 48px !important;
-      width: auto !important;
-      max-height: 48px !important;
-      object-fit: contain;
-      display: block;
-    }
-
-    .footer-brand p {
-      max-width: 370px;
-    }
-
-    .footer-col h4 {
-      margin-bottom: 15px;
-      font-size: 14px;
-    }
-
-    .footer-col a {
-      display: block;
-      color: #8795a9;
-      font-size: 14px;
-      margin: 9px 0;
-    }
-
-    .footer-col a:hover {
+    .mini-panel {
+      background: var(--navy);
       color: white;
+      padding: 30px;
+      border-radius: 17px;
+      box-shadow: var(--shadow);
     }
-
-
-    .socials {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
+    .mini-panel h3 { font-size: 21px; margin-bottom: 15px; }
+    .task {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 15px 0; border-bottom: 1px solid #ffffff20;
+      font-size: 13px;
     }
+    .task:last-child { border: 0; }
+    .task span:last-child { color: #72e2b9; }
 
-    .socials a {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: #c4cfde;
-      font-size: 12px;
-      font-weight: 800;
+    .calculator {
+      max-width: 760px; margin: auto; background: white;
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 30px; box-shadow: var(--shadow);
     }
+    .calc-row { margin: 22px 0; }
+    .calc-row label { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; color: var(--navy); }
+    input[type=range] { width: 100%; margin-top: 14px; accent-color: var(--blue); cursor: pointer; }
+    .calc-result { background: #edf3ff; border-radius: 13px; padding: 20px; margin-top: 20px; }
+    .calc-result strong { font-size: 30px; color: var(--blue); display: block; }
+    .calc-result small { color: var(--muted); }
+    .disclaimer { color: #7a879a; font-size: 11px; margin-top: 14px; }
 
-    .socials a svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      display: block;
+    .cta {
+      background: var(--navy); color: white; text-align: center;
+      border-radius: 20px; padding: 55px 25px;
     }
+    .cta h2 { font-size: clamp(29px,4vw,42px); margin-bottom: 14px; }
+    .cta p { color: #c5d0e3; max-width: 650px; margin: 0 auto 24px; }
+    .cta .btn { background: #fff; color: var(--navy); border-color: white; }
 
-    .copyright {
-      margin-top: 45px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      color: #65758a;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .contact-info p { color: var(--muted); margin: 12px 0; }
+    .contact-form { background: white; padding: 25px; border: 1px solid var(--border); border-radius: 15px; }
+    .contact-form label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 5px; }
+    .contact-form input, .contact-form select {
+      width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: white; color: var(--text);
     }
+    .contact-form button { width: 100%; margin-top: 18px; }
+    footer { background: #081226; color: #c5d0e3; padding: 45px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+    footer h3, footer strong { color: white; }
+    footer p, footer a { font-size: 13px; color: #aebbd0; }
+    footer a { display: block; margin-top: 8px; }
+    .copyright { border-top: 1px solid #ffffff20; margin-top: 30px; padding-top: 18px; font-size: 12px; }
 
-    /* MOBILE */
-    @media (max-width: 900px) {
-      .navlinks {
-        display: none;
-      }
-
-      .grid-3,
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .flow {
-        grid-template-columns: 1fr;
-      }
-
-      .mockup-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-        padding-top: 75px;
-      }
-
-      .section {
-        padding: 75px 0;
-      }
-
-      .cta-box {
-        padding: 40px 24px;
-      }
+    @media(max-width:850px) {
+      .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 60px 0; }
+      .industry-grid, .feature-grid, .steps-grid { grid-template-columns: 1fr 1fr; }
+      .navlinks { gap: 12px; }
+      .navlinks a:not(.btn) { display: none; }
+      .dashboard { transform: none; }
     }
-
-    @media (max-width: 600px) {
-      .container {
-        width: min(var(--max), calc(100% - 28px));
-      }
-
-      .logo img {
-        width: 145px;
-      }
-
-      h1 {
-        font-size: 43px;
-      }
-
-      h2 {
-        font-size: 35px;
-      }
-
-      .actions {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .copyright {
-        flex-direction: column;
-      }
+    @media(max-width:560px) {
+      section { padding: 60px 0; }
+      .industry-grid, .feature-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1.5px; }
+      .calculator { padding: 20px; }
+      nav { min-height: 66px; }
+      .logo { font-size: 20px; }
     }
   </style>
 </head>
 
 <body>
+  <div class="topbar">Business Revenue Intelligence for Growing Teams</div>
 
-  <!-- HEADER -->
   <header>
-    <div class="container nav">
-
-      <a href="#" class="logo">
-        <img
-          src="WhatsApp_Image_2026-09-06_at_8.11.03_AM-removebg-preview.png"
-          alt="AdmitFlow AI Logo"
-        />
-        <span>AdmitFlow AI</span>
-      </a>
-
-      <nav class="navlinks">
-        <a href="#product">Product</a>
-        <a href="#how">How It Works</a>
-        <a href="#recovery">Lead Recovery</a>
-        <a href="#management">Management</a>
-        <a href="#contact">Contact</a>
-        <a href="https://app.admitflowai.in" target="_blank" class="nav-cta">View Live Demo</a>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#">AdmitFlow<span> AI</span></a>
+        <div class="navlinks">
+          <a href="#platform">Platform</a>
+          <a href="#industries">Industries</a>
+          <a href="#how-it-works">How It Works</a>
+          <a class="btn" href="#contact">Book a Demo</a>
+        </div>
       </nav>
-
     </div>
   </header>
 
-
-  <!-- HERO -->
   <main>
-
     <section class="hero">
-      <div class="container">
-
-        <div class="hero-copy">
-
-          <div class="eyebrow">
-            AI REVENUE INTELLIGENCE FOR EDUCATION & ADMISSIONS TEAMS
-          </div>
-
-          <h1>
-            Turn More Student
-            <span class="gradient">Inquiries Into Enrollments.</span>
-          </h1>
-
-          <p class="hero-text">
-            AdmitFlow AI works alongside your existing CRM to identify missed opportunities, prioritize follow-ups, recover inactive leads, and recommend the next best action.
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI-powered business intelligence</span>
+          <h1>Turn Business Enquiries Into <span>Revenue.</span></h1>
+          <p class="hero-copy">
+            One intelligent platform to track leads, improve follow-ups,
+            identify missed opportunities and give management a clear view
+            of business performance.
           </p>
-
-          <div class="actions">
-            <a class="btn primary" href="https://app.admitflowai.in" target="_blank">
-              View Live Demo
-            </a>
-
-            <a
-              class="btn outline"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSchWGdWUwfZEt7md1Zr4riWZkDzbjxqCVc4yhj0GKygybaBYA/viewform"
-              target="_blank"
-            >
-              Book Free Enrollment Diagnostic
-            </a>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Book a Free Demo →</a>
+            <a class="btn btn-outline" href="#platform">Explore Platform</a>
           </div>
-
-          <p class="hero-note">
-            Keep your existing CRM. Add an AI intelligence layer.
-          </p>
-
+          <p class="trust-line">Designed for teams that want better visibility, stronger follow-ups and smarter decisions.</p>
         </div>
-        <div class="hero-dashboard">
-          <div class="dashboard-top">
-            <span>AdmitFlow AI</span>
-            <span>Owner / CEO</span>
+
+        <div class="dashboard">
+          <div class="dash-head">
+            <strong>Business Overview</strong>
+            <span class="sample-tag">ILLUSTRATIVE PREVIEW</span>
           </div>
-          <div class="dashboard-title">Admission Revenue Intelligence</div>
-          <div class="dashboard-metrics">
-            <div><small>Active Leads</small><strong>248</strong></div>
-            <div><small>Follow-up Risk</small><strong>32</strong></div>
-            <div><small>Recovery Opportunities</small><strong>18</strong></div>
+          <div class="stats">
+            <div class="stat"><small>Total Enquiries</small><strong>1,240</strong><em>Sample data</em></div>
+            <div class="stat"><small>Follow-ups Due</small><strong>86</strong><em>Needs attention</em></div>
+            <div class="stat"><small>Appointments</small><strong>312</strong><em>Sample data</em></div>
+            <div class="stat"><small>Open Opportunities</small><strong>174</strong><em>Sample data</em></div>
           </div>
-          <div class="dashboard-panel">
-            <div class="panel-head">
-              <span>Lead Intelligence</span>
-              <span>Next Best Action</span>
-            </div>
-            <div class="lead-row"><span>High Intent Lead</span><b>Follow Up Now</b></div>
-            <div class="lead-row"><span>Stalled Enquiry</span><b>Re-engagement</b></div>
-            <div class="lead-row"><span>Inactive Lead</span><b>Recovery Review</b></div>
+          <div class="dash-bottom">
+            <strong>Illustrative follow-up completion</strong>
+            <div class="bar"><span></span></div>
+            <small style="color:#64748b">Example dashboard data — not actual customer results</small>
           </div>
-        </div>      </div>
+        </div>
+      </div>
     </section>
 
-
-    <!-- PROBLEM -->
-    <section class="section">
+    <section id="industries">
       <div class="container">
-
-        <div class="label">THE ADMISSION PROBLEM</div>
-
-        <h2>
-          Your CRM stores the data.
-          <span class="gradient">But does your team know what to do next?</span>
-        </h2>
-
-        <p class="problem-intro">
-          Most education businesses already have marketing teams, counselors,
-          CRMs and admission processes. The challenge is turning all that
-          activity into clear, timely revenue actions.
-        </p>
-
-        <div class="problem-flow">
-          <div class="problem-flow-step">
-            <span>01</span>
-            <strong>CRM Data</strong>
-            <small>Leads, calls, follow-ups</small>
-          </div>
-          <div class="problem-flow-arrow">→</div>
-          <div class="problem-flow-step">
-            <span>02</span>
-            <strong>AI Signal Detection</strong>
-            <small>Risk, intent, drop-offs</small>
-          </div>
-          <div class="problem-flow-arrow">→</div>
-          <div class="problem-flow-step">
-            <span>03</span>
-            <strong>Actionable Intelligence</strong>
-            <small>Priorities & next actions</small>
-          </div>
+        <div class="section-head">
+          <span class="eyebrow">Who we help</span>
+          <h2>Built for enquiry-driven businesses</h2>
+          <p>Different industries have different customer journeys. Our platform helps teams monitor the important steps from first enquiry to final conversion.</p>
         </div>
-        <div class="grid grid-3 problem-list">
 
-          <div class="card">
-            <div class="icon">01</div>
-            <h3>High-Intent Leads Get Missed</h3>
-            <p>
-              Important inquiries can get buried inside a large pipeline,
-              especially when teams are handling hundreds of conversations.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">02</div>
-            <h3>Follow-Up Gaps</h3>
-            <p>
-              Delayed, inconsistent or incomplete follow-ups can create
-              avoidable leakage between counseling and enrollment.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">03</div>
-            <h3>Management Lacks Visibility</h3>
-            <p>
-              Management needs to understand where opportunities are being
-              lost, which patterns repeat, and where intervention is required.
-            </p>
-          </div>
-
+        <div class="industry-grid">
+          <article class="card">
+            <div class="card-icon">🏥</div>
+            <h3>Healthcare</h3>
+            <p>For clinics, dental centres, skin and hair clinics, and healthcare groups.</p>
+            <ul>
+              <li>Patient enquiry tracking</li>
+              <li>Appointment follow-ups</li>
+              <li>Missed enquiry visibility</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎓</div>
+            <h3>Education</h3>
+            <p>For coaching institutes, training centres, colleges and education groups.</p>
+            <ul>
+              <li>Student lead tracking</li>
+              <li>Counselling follow-ups</li>
+              <li>Admission pipeline visibility</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏢</div>
+            <h3>Real Estate</h3>
+            <p>For builders, property consultants, brokers and real estate sales teams.</p>
+            <ul>
+              <li>Property enquiry tracking</li>
+              <li>Site visit follow-ups</li>
+              <li>Sales opportunity monitoring</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="soft" id="platform">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">The intelligence layer</span>
+          <h2>Your existing CRM shows leads. We help you understand what needs attention.</h2>
+          <p>AdmitFlow AI is designed as a business intelligence layer that can work alongside your existing processes. The goal is not to force every team to change its entire system.</p>
+          <ul class="check-list">
+            <li>Monitor enquiries and follow-up status</li>
+            <li>Highlight overdue and inactive opportunities</li>
+            <li>View team and branch-level performance</li>
+            <li>Identify gaps in the customer journey</li>
+            <li>Help managers decide what to act on next</li>
+          </ul>
+        </div>
+        <div class="mini-panel">
+          <h3>Example: Opportunities needing attention</h3>
+          <div class="task"><span>New enquiry without follow-up</span><span>Review</span></div>
+          <div class="task"><span>Appointment not confirmed</span><span>Review</span></div>
+          <div class="task"><span>High-intent lead inactive</span><span>Review</span></div>
+          <div class="task"><span>Site visit feedback pending</span><span>Review</span></div>
+          <div class="task"><span>Manager review required</span><span>Review</span></div>
+          <p style="font-size:11px;color:#b9c7dc;margin-top:15px">Illustrative workflow. Actual alerts depend on configuration and available data.</p>
+        </div>
+      </div>
+    </section>
 
-    <!-- PRODUCT -->
-    <section class="section" id="product">
+    <section>
       <div class="container">
-
-        <div class="product-head">
-          <div class="label">THE ADMITFLOW AI MODEL</div>
-
-          <h2>
-            Your CRM Stores the Data.
-            <span class="gradient">
-              AdmitFlow AI Turns It Into Actionable Intelligence.
-            </span>
-          </h2>
-
-          <p>
-            AdmitFlow AI is not another CRM. It is an intelligence and action
-            layer that works with your existing CRM and turns lead activity
-            into practical next steps.
-          </p>
+        <div class="section-head">
+          <span class="eyebrow">What the platform focuses on</span>
+          <h2>From scattered enquiries to clear business visibility</h2>
+          <p>Bring important business activity into one place and help teams focus on the next action.</p>
         </div>
-
-        <div class="grid grid-3">
-
-          <div class="card intel-card">
-            <div class="icon">AI</div>
-            <h3>Lead Intelligence</h3>
-            <ul>
-              <li>Identify high-intent prospects.</li>
-              <li>Surface follow-up risks.</li>
-              <li>Understand funnel-stage signals.</li>
-              <li>Prioritize the leads needing attention.</li>
-            </ul>
-          </div>
-
-          <div class="card intel-card">
-            <div class="icon">NB</div>
-            <h3>Next Best Action</h3>
-            <ul>
-              <li>Recommend the next practical action.</li>
-              <li>Support counselor follow-up.</li>
-              <li>Highlight overdue or neglected activity.</li>
-              <li>Keep human teams in control.</li>
-            </ul>
-          </div>
-
-          <div class="card intel-card">
-            <div class="icon">RI</div>
-            <h3>Revenue Intelligence</h3>
-            <ul>
-              <li>Identify potential revenue leakage.</li>
-              <li>Find recovery opportunities.</li>
-              <li>Show funnel and team patterns.</li>
-              <li>Give management actionable visibility.</li>
-            </ul>
-          </div>
-
+        <div class="feature-grid">
+          <article class="card"><div class="card-icon">📥</div><h3>Lead Intelligence</h3><p>Understand enquiry sources, lead status, ownership and movement through your sales process.</p></article>
+          <article class="card"><div class="card-icon">⏰</div><h3>Follow-up Monitoring</h3><p>Spot pending follow-ups and opportunities that may be getting overlooked.</p></article>
+          <article class="card"><div class="card-icon">📊</div><h3>Management Dashboard</h3><p>Get a clearer view of team activity, pipeline stages and operational performance.</p></article>
+          <article class="card"><div class="card-icon">🔎</div><h3>Revenue Leakage Signals</h3><p>Identify possible gaps between enquiries, appointments, visits and conversions.</p></article>
+          <article class="card"><div class="card-icon">👥</div><h3>Team Accountability</h3><p>Understand lead ownership and pending actions across teams and branches.</p></article>
+          <article class="card"><div class="card-icon">🤖</div><h3>AI-assisted Insights</h3><p>Build towards smarter recommendations using business rules and connected data.</p></article>
         </div>
-
       </div>
     </section>
 
-
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how">
+    <section class="soft" id="how-it-works">
       <div class="container">
-
-        <div class="label">HOW IT WORKS</div>
-
-        <h2>
-          From CRM Activity
-          <span class="gradient">To Clear Revenue Action.</span>
-        </h2>
-
-        <div class="flow">
-
-          <div class="flow-step">
-            <span>STEP 01</span>
-            <strong>Inquiry / Lead</strong>
-          </div>
-
-          <div class="flow-step">
-            <span>STEP 02</span>
-            <strong>Human Conversation</strong>
-          </div>
-
-          <div class="flow-step">
-            <span>STEP 03</span>
-            <strong>AI Understands Signals</strong>
-          </div>
-
-          <div class="flow-step">
-            <span>STEP 04</span>
-            <strong>Next Best Action</strong>
-          </div>
-
-          <div class="flow-step">
-            <span>STEP 05</span>
-            <strong>Follow-Up & Recovery</strong>
-          </div>
-
+        <div class="section-head">
+          <span class="eyebrow">Simple approach</span>
+          <h2>How it works</h2>
+          <p>Start with your current enquiry process. Identify gaps. Build better visibility.</p>
         </div>
-
-        <div class="mockup">
-
-          <div class="mockup-bar">
-            <strong>AdmitFlow AI Revenue Intelligence</strong>
-            <span class="illustrative">ILLUSTRATIVE VIEW</span>
-          </div>
-
-          <div class="mockup-grid">
-
-            <div class="metric">
-              <small>Lead Intelligence</small>
-              <strong>Priority Signals</strong>
-            </div>
-
-            <div class="metric">
-              <small>Action Queue</small>
-              <strong>Next Best Actions</strong>
-            </div>
-
-            <div class="metric">
-              <small>Management</small>
-              <strong>Funnel Visibility</strong>
-            </div>
-
-          </div>
-
+        <div class="steps-grid">
+          <article class="card"><div class="card-icon">01</div><h3>Understand your process</h3><p>We learn how your business receives enquiries, manages follow-ups and tracks conversions.</p></article>
+          <article class="card"><div class="card-icon">02</div><h3>Review your data</h3><p>We assess available data and identify what can be tracked and monitored.</p></article>
+          <article class="card"><div class="card-icon">03</div><h3>Improve visibility</h3><p>Configure relevant dashboards, alerts and workflows for your business team.</p></article>
         </div>
-
       </div>
     </section>
 
-
-    <!-- LEAD RECOVERY -->
-<section class="section" id="recovery">
-  <div class="container">
-
-    <div class="label">LEAD RECOVERY</div>
-
-    <h2>
-      Not Every Lost or Inactive Lead Is Truly Lost.
-      <span class="gradient">There May Still Be a Recovery Opportunity.</span>
-    </h2>
-
-    <p class="problem-intro">
-      AdmitFlow AI analyzes available CRM signals, interaction history and
-      follow-up activity to identify recovery opportunities — without
-      guessing the reason behind a lost lead.
-    </p>
-
-    <p class="problem-intro">
-      AI identifies observable patterns and signals from your CRM data.
-      When evidence is insufficient, AdmitFlow AI does not guess.
-    </p>
-
-    <div class="grid grid-2" style="margin-top:45px;">
-
-      <div class="card">
-        <div class="icon">01</div>
-        <h3>No Response → Re-engagement Review</h3>
-        <p>
-          Review inactive leads where available signals indicate that
-          re-engagement may be worth considering.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="icon">02</div>
-        <h3>Call Later → Follow-up Risk</h3>
-        <p>
-          Highlight follow-up risks when previous activity suggests
-          the lead may still need attention.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="icon">03</div>
-        <h3>Not Interested → Reason &amp; Pattern Analysis</h3>
-        <p>
-          Analyze available reason fields and interaction patterns
-          without assuming why the lead did not convert.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="icon">04</div>
-        <h3>Lost / Inactive → Recovery Assessment</h3>
-        <p>
-          Identify observable signals that may justify reviewing
-          a lost or inactive lead for possible recovery.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- MANAGEMENT -->
-    <section class="section" id="management">
+    <section id="calculator">
       <div class="container">
-
-        <div class="label">ONE SYSTEM. THREE LEVELS OF INTELLIGENCE.</div>
-
-        <h2>
-          Everyone sees what
-          <span class="gradient">they need to act.</span>
-        </h2>
-
-        <div class="management-flow">
-          <div class="management-flow-step">
-            <span>01</span>
-            <strong>CRM Activity</strong>
-            <small>Leads, calls & follow-ups</small>
-          </div>
-          <div class="management-flow-arrow">→</div>
-          <div class="management-flow-step">
-            <span>02</span>
-            <strong>Team Signals</strong>
-            <small>Risk, intent & performance</small>
-          </div>
-          <div class="management-flow-arrow">→</div>
-          <div class="management-flow-step">
-            <span>03</span>
-            <strong>Management Visibility</strong>
-            <small>Funnel & intervention signals</small>
-          </div>
-          <div class="management-flow-arrow">→</div>
-          <div class="management-flow-step">
-            <span>04</span>
-            <strong>Action Priorities</strong>
-            <small>Where to intervene next</small>
-          </div>
+        <div class="section-head">
+          <span class="eyebrow">Opportunity estimator</span>
+          <h2>Understand your potential enquiry leakage</h2>
+          <p>Use this simple calculator to explore how missed follow-ups could affect your business.</p>
         </div>
-        <div class="management-dashboard">
-          <div class="management-dashboard-head">
-            <strong>Management Intelligence</strong>
-            <span>Illustrative dashboard view</span>
+        <div class="calculator">
+          <div class="calc-row">
+            <label>Monthly enquiries <strong id="leadValue">500</strong></label>
+            <input id="leads" type="range" min="100" max="5000" step="100" value="500">
           </div>
-
-          <div class="management-dashboard-grid">
-            <div class="management-dashboard-card">
-              <small>Follow-up Risk</small>
-              <strong>32</strong>
-              <span>Needs review</span>
-            </div>
-
-            <div class="management-dashboard-card">
-              <small>Recovery Opportunities</small>
-              <strong>18</strong>
-              <span>Signals detected</span>
-            </div>
-
-            <div class="management-dashboard-card">
-              <small>Team Priorities</small>
-              <strong>07</strong>
-              <span>Actions to review</span>
-            </div>
+          <div class="calc-row">
+            <label>Average value per conversion <strong id="valueValue">₹10,000</strong></label>
+            <input id="value" type="range" min="1000" max="100000" step="1000" value="10000">
           </div>
-
-          <div class="management-dashboard-actions">
-            <div class="management-dashboard-action">
-              <span>High-intent follow-ups</span>
-              <b>Review priority</b>
-            </div>
-
-            <div class="management-dashboard-action">
-              <span>Post-counselling drop-offs</span>
-              <b>Review funnel</b>
-            </div>
-
-            <div class="management-dashboard-action">
-              <span>Inactive lead signals</span>
-              <b>Review recovery</b>
-            </div>
+          <div class="calc-row">
+            <label>Estimated missed opportunity rate <strong id="rateValue">10%</strong></label>
+            <input id="rate" type="range" min="1" max="30" value="10">
           </div>
+          <div class="calc-result">
+            <small>Illustrative value of opportunities potentially missed each month</small>
+            <strong id="result">₹5,00,000</strong>
+            <small>This is a scenario estimate, not guaranteed revenue recovery.</small>
+          </div>
+          <p class="disclaimer">Calculation = monthly enquiries × estimated missed opportunity rate × average conversion value. Actual results depend on lead quality, conversion rates, business processes and other factors.</p>
         </div>
-        <div class="grid grid-3" style="margin-top:45px;">
-
-          <div class="card intel-card">
-            <div class="icon">C</div>
-            <h3>Counselor Intelligence</h3>
-            <ul>
-              <li>Today's priority leads.</li>
-              <li>Follow-up risks.</li>
-              <li>Next best actions.</li>
-              <li>Recovery opportunities.</li>
-            </ul>
-          </div>
-
-          <div class="card intel-card">
-            <div class="icon">M</div>
-            <h3>Manager Intelligence</h3>
-            <ul>
-              <li>Team-level funnel visibility.</li>
-              <li>Counselor activity patterns.</li>
-              <li>Leads requiring intervention.</li>
-              <li>Coaching and action priorities.</li>
-            </ul>
-          </div>
-
-          <div class="card intel-card">
-            <div class="icon">CEO</div>
-            <h3>Owner / CEO Intelligence</h3>
-            <ul>
-              <li>Revenue leakage visibility.</li>
-              <li>Enrollment funnel patterns.</li>
-              <li>Branch and team insights.</li>
-              <li>Growth priorities for management.</li>
-            </ul>
-          </div>
-
-        </div>
-
       </div>
     </section>
 
-
-    <!-- CRM DIFFERENTIATION -->
-    <section class="section">
+    <section>
       <div class="container">
-
-        <div class="recovery-flow">
-      <div class="recovery-flow-step">
-        <span>01</span>
-        <strong>Inactive / Lost Lead</strong>
-        <small>Lead stops progressing</small>
-      </div>
-      <div class="recovery-flow-arrow">→</div>
-      <div class="recovery-flow-step">
-        <span>02</span>
-        <strong>Signal Review</strong>
-        <small>CRM activity and follow-up signals</small>
-      </div>
-      <div class="recovery-flow-arrow">→</div>
-      <div class="recovery-flow-step">
-        <span>03</span>
-        <strong>Recovery Opportunity</strong>
-        <small>Observable recovery signals</small>
-      </div>
-      <div class="recovery-flow-arrow">→</div>
-      <div class="recovery-flow-step">
-        <span>04</span>
-        <strong>Next Best Action</strong>
-        <small>Prioritized follow-up action</small>
-      </div>
-    </div>
-    <div class="grid grid-2">
-
-          <div>
-            <div class="label">BUILT AROUND YOUR EXISTING SYSTEM</div>
-
-            <h2>
-              Don't replace your CRM.
-              <span class="gradient">Make it smarter.</span>
-            </h2>
-          </div>
-
-          <div class="card">
-            <h3>Keep Your Existing CRM</h3>
-            <p>
-              Your CRM remains the source of truth for leads and activity.
-              AdmitFlow AI adds intelligence on top of that data so your
-              teams can prioritize, act and recover more effectively.
-            </p>
-
-            <div class="actions">
-              <a class="btn primary" href="https://app.admitflowai.in" target="_blank">
-                Explore the Live Demo
-              </a>
-            </div>
-          </div>
-
+        <div class="cta">
+          <h2>Make every business enquiry count.</h2>
+          <p>See how better lead visibility and follow-up monitoring could fit into your business process.</p>
+          <a class="btn" href="#contact">Request a Platform Demo →</a>
         </div>
-
       </div>
     </section>
 
-
-    <!-- PRICING -->
-    <section class="section" id="pricing">
-      <div class="container">
-
-        <div class="label">PILOT</div>
-
-        <h2>
-          Start with a
-          <span class="gradient">measurable pilot.</span>
-        </h2>
-
-        <p class="problem-intro">
-          We start by understanding your current admission funnel and
-          identifying where intelligence can create the most practical value.
-        </p>
-
-        <div class="grid grid-2" style="margin-top:45px;">
-
-          <div class="card pricing-card">
-            <div class="label">STEP 01</div>
-            <h3>Free Enrollment Funnel Diagnostic</h3>
-
-            <div class="price">Free</div>
-
-            <p>
-              A short diagnostic to understand your current admission funnel,
-              systems and biggest operational gaps.
-            </p>
-
-            <ul>
-              <li>2–3 minute form.</li>
-              <li>No cost.</li>
-              <li>No commitment.</li>
-              <li>Identify potential funnel gaps.</li>
-            </ul>
-
-            <div class="actions">
-              <a
-                class="btn primary"
-                href="https://docs.google.com/forms/d/e/1FAIpQLSchWGdWUwfZEt7md1Zr4riWZkDzbjxqCVc4yhj0GKygybaBYA/viewform"
-                target="_blank"
-              >
-                Book Free Diagnostic
-              </a>
-            </div>
-          </div>
-
-
-          <div class="card pricing-card">
-            <div class="label">STEP 02</div>
-            <h3>Start With a Controlled Pilot</h3>
-
-            <div class="price">Custom</div>
-
-            <p>
-              Connect a defined set of CRM data, evaluate identified revenue-risk signals, and measure how effectively your team can act on them.
-            </p>
-
-            <ul>
-              <li>Real CRM data integration.</li>
-              <li>Lead and funnel intelligence.</li>
-              <li>Action and recovery insights.</li>
-              <li>Management visibility.</li>
-            </ul>
-
-            <div class="actions">
-              <a class="btn outline" href="#contact">
-                Discuss Your Pilot
-              </a>
-            </div>
-          </div>
-
+    <section class="soft" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Let's connect</span>
+          <h2 style="font-size:38px;color:#0b1730;margin:15px 0">Let's understand your business process.</h2>
+          <p>Tell us about your business and how your team currently manages enquiries. We will connect with you to discuss a suitable demonstration.</p>
+          <p><strong>Email:</strong> info@admitflowai.in</p>
+          <p><strong>Location:</strong> Noida, India</p>
+          <p><strong>Website:</strong> admitflowai.in</p>
         </div>
 
+        <form class="contact-form" id="demoForm">
+          <h3>Request a Demo</h3>
+          <label for="name">Your Name</label>
+          <input id="name" name="name" placeholder="Enter your name" required>
+          <label for="company">Company Name</label>
+          <input id="company" name="company" placeholder="Enter company name" required>
+          <label for="industry">Industry</label>
+          <select id="industry" name="industry" required>
+            <option value="">Select your industry</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Real Estate</option>
+            <option>Other</option>
+          </select>
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="Enter phone number" required>
+          <label for="email">Business Email</label>
+          <input id="email" name="email" type="email" placeholder="Enter email address" required>
+          <button class="btn" type="submit">Submit Demo Request</button>
+          <p id="formMessage" style="font-size:12px;margin-top:12px;color:#64748b"></p>
+        </form>
       </div>
     </section>
-
-
-    <!-- DIAGNOSTIC CTA -->
-    <section class="section">
-      <div class="container">
-
-        <div class="cta-box">
-
-          <div class="label">FREE ENROLLMENT FUNNEL DIAGNOSTIC</div>
-
-          <h2>
-            Find out where your
-            <span class="gradient">admission funnel may be leaking.</span>
-          </h2>
-
-          <p>
-            Share a few details about your current inquiry, counseling and
-            enrollment process. We'll use them to identify areas worth
-            investigating.
-          </p>
-
-          <div class="actions">
-
-            <a
-              class="btn primary"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSchWGdWUwfZEt7md1Zr4riWZkDzbjxqCVc4yhj0GKygybaBYA/viewform"
-              target="_blank"
-            >
-              Book Free Enrollment Funnel Diagnostic
-            </a>
-
-            <a
-              class="btn outline"
-              href="https://app.admitflowai.in"
-              target="_blank"
-            >
-              View Live Demo
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
-
-  <!-- FOOTER -->
-  <footer id="contact">
-
+  <footer>
     <div class="container">
-
       <div class="footer-grid">
-
-        <div class="footer-brand">
-
-          <img
-            src="footer-logo-small.png"
-            alt="AdmitFlow AI"
-          />
-
-          <p>
-            AI-powered Enrollment Revenue Intelligence for education and
-            admissions teams.
-          </p>
-
-          <div class="socials">
-            <a href="https://www.linkedin.com/company/144892955/" target="_blank" aria-label="LinkedIn" title="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9V9Z"/></svg>
-            </a>
-
-            <a href="https://youtube.com/@admitflowai?si=hxBblfThlYZNU5OK" target="_blank" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.5 12 3.5 12 3.5s-7.55 0-9.4.58A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12C4.45 20.5 12 20.5 12 20.5s7.55 0 9.4-.58a3 3 0 0 0 2.1-2.12A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.85v-7.7L16 12l-6.4 3.85Z"/></svg>
-            </a>
-
-            <a href="https://www.facebook.com/share/1BoX7TQnZ4/" target="_blank" aria-label="Facebook" title="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.75l.42-3h-3.17V8.08c0-.87.24-1.46 1.5-1.46h1.82V3.94c-.32-.04-1.42-.14-2.7-.14-2.67 0-4.5 1.63-4.5 4.62V10H7v3h2.62v8h3.88Z"/></svg>
-            </a>
-
-            <a href="https://www.instagram.com/admitflowai/" target="_blank" aria-label="Instagram" title="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm-.1 2A3.1 3.1 0 0 0 4 7.1v9.8A3.1 3.1 0 0 0 7.1 20h9.8a3.1 3.1 0 0 0 3.1-3.1V7.1A3.1 3.1 0 0 0 16.9 4H7.1Zm9.95 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-            </a>
-          </div>
-
+        <div>
+          <h3 style="font-size:23px">AdmitFlow AI</h3>
+          <p style="margin-top:12px;max-width:360px">AI-powered business revenue intelligence to help enquiry-driven teams improve follow-ups, identify opportunities and make informed decisions.</p>
         </div>
-
-
-        <div class="footer-col">
-
-          <h4>Product</h4>
-
-          <a href="#product">AI Intelligence</a>
-          <a href="#how">How It Works</a>
-          <a href="#recovery">Lead Recovery</a>
-          <a href="#management">Management Intelligence</a>
-          <a href="https://app.admitflowai.in" target="_blank">Live Demo</a>
-
+        <div>
+          <strong>Platform</strong>
+          <a href="#platform">Features</a>
+          <a href="#industries">Industries</a>
+          <a href="#how-it-works">How It Works</a>
         </div>
-
-
-        <div class="footer-col">
-
-          <h4>Contact</h4>
-
-          <a href="mailto:info@admitflowai.in">
-            info@admitflowai.in
-          </a>
-
-          <div class="contact-actions">
-            <a class="contact-action" href="tel:+919643890962">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span>Call Us</span>
-            </a>
-            <a class="contact-action" href="https://wa.me/919643890962?text=Hi%2C%20I%27d%20like%20to%20understand%20how%20AdmitFlow%20AI%20can%20identify%20admission%20funnel%20leakage%20for%20our%20institute." target="_blank">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.51 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.08 24l6.35-1.66a11.84 11.84 0 0 0 5.61 1.42h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.42ZM12.05 21.72h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.84 9.84 0 1 1 8.37 4.65Zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg></span>
-              <span>WhatsApp Us</span>
-            </a>
-          </div>
-          <a href="#pricing">Pilot & Pricing</a>
-
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSchWGdWUwfZEt7md1Zr4riWZkDzbjxqCVc4yhj0GKygybaBYA/viewform"
-            target="_blank"
-          >
-            Free Diagnostic
-          </a>
-
-          <span style="display:block;color:#65758a;font-size:13px;margin-top:12px;">
-            Javed Khan — Founder<br />
-            Noida, India
-          </span>
-
+        <div>
+          <strong>Get in touch</strong>
+          <a href="mailto:info@admitflowai.in">Email us</a>
+          <a href="#contact">Book a Demo</a>
         </div>
-
       </div>
-
-
-      <div class="copyright">
-
-        <span>
-          © 2026 AdmitFlow AI. All rights reserved.
-        </span>
-
-        <span>
-          Never Guarantees Revenue.
-        </span>
-
-      </div>
-
+      <div class="copyright">© <span id="year"></span> AdmitFlow AI. All rights reserved. | Built in India.</div>
     </div>
-
   </footer>
 
+  <script>
+    const leads = document.getElementById('leads');
+    const value = document.getElementById('value');
+    const rate = document.getElementById('rate');
+
+    function updateCalculator() {
+      const l = Number(leads.value);
+      const v = Number(value.value);
+      const r = Number(rate.value);
+      document.getElementById('leadValue').textContent = l.toLocaleString('en-IN');
+      document.getElementById('valueValue').textContent = '₹' + v.toLocaleString('en-IN');
+      document.getElementById('rateValue').textContent = r + '%';
+      const result = l * v * r / 100;
+      document.getElementById('result').textContent =
+        '₹' + Math.round(result).toLocaleString('en-IN');
+    }
+
+    [leads, value, rate].forEach(input => input.addEventListener('input', updateCalculator));
+    updateCalculator();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('demoForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const industry = document.getElementById('industry').value;
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+
+      const message = `Hello AdmitFlow AI,
+
+I want to request a platform demo.
+
+Name: ${name}
+Company: ${company}
+Industry: ${industry}
+Phone: ${phone}
+Email: ${email}`;
+
+      const url = 'https://wa.me/919643890962?text=' + encodeURIComponent(message);
+      document.getElementById('formMessage').textContent =
+        'Opening WhatsApp to send your demo request. Please press Send in WhatsApp.';
+      window.open(url, '_blank');
+    });
+  </script>
 </body>
 </html>
