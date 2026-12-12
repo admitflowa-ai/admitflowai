@@ -103,11 +103,11 @@ a {
 
 .nav-cta {
   padding: 12px 19px;
-  color: white;
-  background: var(--navy);
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   transition: .2s;
 }
 
@@ -852,3 +852,15 @@ a {
 .roi-cta { margin-top: 18px; background: #fff; color: #0b1730; }
 @media (max-width: 950px) { .roi-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 650px) { .roi-grid { grid-template-columns: 1fr; } .floating-whatsapp svg { width: 26px; height: 26px; } }
+
+/* Floating corner stack: Call above WhatsApp */
+.float-stack { position: fixed; right: 22px; bottom: 22px; z-index: 999; display: flex; flex-direction: column; gap: 10px; }
+.float-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; color: #fff; text-decoration: none; box-shadow: 0 10px 26px rgba(16,35,70,.28); transition: transform .2s, box-shadow .2s; }
+.float-btn:hover { transform: translateY(-2px); }
+.float-call { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+.float-call:hover { background: #1d4ed8; }
+.float-whatsapp { background: #25d366; border: 1px solid #1eb85a; }
+.float-whatsapp:hover { background: #1eb85a; }
+.float-btn::after { content: attr(data-tooltip); position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); background: #0b1730; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .18s; }
+.float-btn:hover::after, .float-btn:focus-visible::after { opacity: 1; }
+@media (max-width: 650px) { .float-stack { right: 14px; bottom: 14px; } .float-btn { width: 52px; height: 52px; } }
