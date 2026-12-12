@@ -85,7 +85,7 @@ a {
 
 .main-nav {
   display: flex;
-  gap: 34px;
+  gap: 22px;
   align-items: center;
 }
 
@@ -94,6 +94,7 @@ a {
   font-size: 14px;
   font-weight: 600;
   transition: color .2s;
+  white-space: nowrap;
 }
 
 .main-nav a:hover {
