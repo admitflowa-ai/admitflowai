@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdmitFlow AI for Real Estate — 5-Min Lead Qualification & Site Visit Engine</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .calc-box {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 22px; }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .calc-result { background: var(--navy); color: white; padding: 30px; border-radius: 14px; }
+    .calc-result span { font-size: 12px; color: #93c5fd; font-weight: 700; letter-spacing: 1px; }
+    .calc-result h3 { font-family: 'Manrope', sans-serif; font-size: 36px; color: #34d399; margin: 8px 0 16px; }
+    .calc-result p { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; }
+    .pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pilot-card { padding: 32px; border: 1px solid var(--border); border-radius: 14px; background: white; }
+    .pilot-card.featured { border: 2px solid var(--blue); box-shadow: 0 20px 50px #2563eb15; }
+    .pilot-card ul { list-style: none; margin: 20px 0 28px; }
+    .pilot-card li { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    .industry-details { background: #f8fbff; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .detail-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+    .detail-card span { display: block; margin-bottom: 9px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+    .detail-card h3 { margin-bottom: 8px; color: var(--navy); font-family: 'Manrope', sans-serif; font-size: 17px; }
+    .detail-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-item { padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+    .crm-preview { margin-top: 20px; padding: 18px; background: #f8fbff; border: 1px solid var(--border); border-radius: 12px; }
+    .crm-rows { display: grid; gap: 8px; }
+    .crm-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; }
+    .crm-row span:last-child { color: var(--muted); text-align: right; }
+    .owner-report { margin-top: 12px; padding: 14px; background: var(--navy); border-radius: 10px; color: #fff; }
+    .owner-report strong { display: block; margin-bottom: 6px; color: #bfdbfe; font-size: 12px; }
+    .owner-report p { color: #e2e8f0; font-size: 12px; line-height: 1.7; }
+    .mockup-badge { display: inline-block; margin-top: 10px; padding: 5px 9px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; color: #1d4ed8; font-size: 11px; font-weight: 700; }
+    @media (max-width: 850px) {
+      .calc-box, .pilot-grid { grid-template-columns: 1fr; }
+      .detail-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .detail-grid, .service-grid { grid-template-columns: 1fr; }
+      .crm-row { flex-direction: column; }
+      .crm-row span:last-child { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <span class="brand-mark">A</span>
+        <span>AdmitFlow <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html#platform">Revenue System</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Preview ↗</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Data Security</a>
+      </nav>
+      <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Free 7-Day Pilot ↗
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          FOR BUILDERS, CHANNEL PARTNERS &amp; BROKERS
+        </div>
+        <h1>Turn Property Enquiries Into <span>Confirmed Site Visits.</span></h1>
+        <p class="hero-description">
+          Founder-led by Javed Khan in Noida, AdmitFlow AI serves real estate teams in Noida &amp; Ghaziabad with a managed lead conversion desk and revenue CRM. We help teams qualify buyer needs, organize follow-ups, and coordinate site-visit requests.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Free 7-Day Pilot on 50 Old Leads ↗
+          </a>
+          <a href="#calculator" class="btn btn-secondary">Calculate Commission Leakage</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ Budget &amp; BHK Pre-Qualification</span>
+          <span>✓ Signed NDA &amp; Masked Numbers</span>
+          <span>✓ Old Property Data Reactivation</span>
+        </div>
+      </div>
+
+      <!-- Illustrative real estate CRM preview -->
+      <div class="dashboard-card">
+        <div class="dashboard-top">
+          <div>
+            <span class="dashboard-label">REAL ESTATE REVENUE DESK</span>
+            <h3>Buyer Enquiry Follow-Up</h3>
+          </div>
+          <span class="live-indicator">Sample Preview</span>
+        </div>
+        <span class="mockup-badge">Sample CRM Preview · Illustrative Data</span>
+        <div class="crm-preview">
+          <div class="crm-rows">
+            <div class="crm-row"><span>Premium 3BHK residence</span><span>+91 98114-XXXXX · Budget qualified</span></div>
+            <div class="crm-row"><span>Commercial office space</span><span>+91 98114-XXXXX · Site visit requested</span></div>
+            <div class="crm-row"><span>Plotted development</span><span>+91 98114-XXXXX · RNR retry scheduled</span></div>
+          </div>
+          <div class="owner-report">
+            <strong>Sample 8:00 PM Daily Owner Report · Illustrative Data</strong>
+            <p>Enquiries assigned: 22 · Follow-ups completed: 17<br />Site visits requested: 5 · Callbacks pending: 4<br />Next step: confirm requested visit slots with sales team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section industry-details" id="platform">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">REAL ESTATE REVENUE LEAKS</div>
+        <h2>Three gaps that can stall <span>a property enquiry.</span></h2>
+        <p>Our desk helps teams maintain an accountable follow-up path from first enquiry through a requested site visit.</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card"><span>LEAK 01</span><h3>Delayed first response</h3><p>Portal and campaign enquiries can cool while brokers are on site or managing active negotiations.</p></article>
+        <article class="detail-card"><span>LEAK 02</span><h3>Unqualified site visits</h3><p>Budget, preferred location, property type, and purchase timeline may not be captured consistently before visits.</p></article>
+        <article class="detail-card"><span>LEAK 03</span><h3>No follow-up after the visit</h3><p>Post-visit questions, family decisions, and financing steps can go untracked without a clear owner and next action.</p></article>
+      </div>
+      <div class="section-heading" style="margin: 60px auto 30px;">
+        <div class="eyebrow">HIGH-TICKET PROPERTY SERVICES</div>
+        <h2>Property enquiries we help move <span>toward a sales conversation.</span></h2>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">Premium 2, 3 &amp; 4 BHK residences</div>
+        <div class="service-item">Luxury villas &amp; independent floors</div>
+        <div class="service-item">Commercial office &amp; retail spaces</div>
+        <div class="service-item">Plotted developments</div>
+        <div class="service-item">Investment and pre-launch properties</div>
+        <div class="service-item">Industrial &amp; warehouse properties</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Real Estate Calculator -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">BROKERAGE &amp; REVENUE LEAKAGE CALCULATOR</div>
+        <h2>See how much commission you lose to <span>unfollowed property leads.</span></h2>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <label>Monthly Property Enquiries <span id="leadsVal">300</span></label>
+            <input type="range" id="leadsInput" min="50" max="2000" step="25" value="300" />
+          </div>
+          <div class="slider-group">
+            <label>Average Brokerage / Margin Per Deal (₹) <span id="ticketVal">₹1,50,000</span></label>
+            <input type="range" id="ticketInput" min="50000" max="1000000" step="25000" value="150000" />
+          </div>
+          <p style="font-size: 12px; color: var(--muted);">
+            *Even a 1% improvement in lead-to-closure conversion adds lakhs in monthly brokerage without extra ad spend.
+          </p>
+        </div>
+
+        <div class="calc-result">
+          <span>ESTIMATED EXTRA COMMISSION / MONTH</span>
+          <h3 id="recoveredOutput">₹4,50,000</h3>
+          <p>Our dedicated calling desk filters out time-passers and sends only budget-verified buyers for your site visits.</p>
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Discuss the Free 7-Day Pilot ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Risk Pilot & Pricing -->
+  <section class="section industries-section" id="pilot">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">ZERO-RISK PARTNERSHIP</div>
+        <h2>Test our qualification desk on <span>old property leads first.</span></h2>
+      </div>
+
+      <div class="pilot-grid">
+        <div class="pilot-card featured">
+          <span class="eyebrow">STEP 1: PROVE RESULTS FIRST</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">7-Day Dead Data Pilot</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Test our speed-to-lead calling on your old unclosed enquiries with zero upfront risk.</p>
+          <ul>
+            <li>✓ <strong>₹0 Service Fee &amp; ₹0 Ad Spend</strong> required</li>
+            <li>✓ Share <strong>50 old enquiries</strong> under signed legal NDA</li>
+            <li>✓ Budget, timeline &amp; location qualification calls</li>
+            <li>✓ Confirmed site visits scheduled for your sales team</li>
+          </ul>
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            Book Free 7-Day Pilot on 50 Old Leads ↗
+          </a>
+        </div>
+
+        <div class="pilot-card">
+          <span class="eyebrow">STEP 2: FULL OUTSOURCED REVENUE DESK</span>
+          <h3 style="font-size: 24px; color: var(--navy); font-family: 'Manrope', sans-serif;">Complete Real Estate Growth Engine</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">End-to-end Meta/Google lead generation, 5-min calling, and site-visit reminders.</p>
+          <ul>
+            <li>✓ High-intent project campaigns (Residential &amp; Commercial)</li>
+            <li>✓ 5-Minute Speed-to-Lead pre-sales calling desk</li>
+            <li>✓ WhatsApp project brochure &amp; location auto-dispatch</li>
+            <li>✓ Live CRM dashboard with call recordings &amp; team tracking</li>
+          </ul>
+          <a href="https://wa.me/919643890962?text=Hi%20AdmitFlow%20AI%2C%20I%27d%20like%20the%20Free%207-Day%20Pilot%20on%2050%20old%20unbooked%20leads" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Ask About the Free 7-Day Pilot ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Security & Trust -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">BROKERAGE DATA SECURITY</div>
+        <h2>Your buyer database stays <span>100% protected from poaching.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Signed Legal NDA</h3>
+          <p>Strict legal confidentiality agreement protecting your project leads and investor contacts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👁️</div>
+          <h3>Masked Buyer Numbers</h3>
+          <p>Callers use click-to-call with masked digits—preventing unauthorized copying or leakage.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚫</div>
+          <h3>Zero Export Lock</h3>
+          <p>CSV/Excel download options are completely disabled for all calling agents.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏢</div>
+          <h3>In-House CRM Access</h3>
+          <p>We can work directly inside your existing CRM or restricted Google Sheet workspace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a href="/" class="brand footer-brand">
+          <span class="brand-mark">A</span>
+          <span>AdmitFlow <span class="brand-ai">AI</span></span>
+        </a>
+        <p>Outsourced Revenue Operations &amp; AI Conversion System for Real Estate Builders, Channel Partners &amp; Advisory Firms.</p>
+      </div>
+      <div class="footer-contact">
+        <strong>Direct Contact</strong>
+        <a href="mailto:info@admitflowai.in">info@admitflowai.in</a>
+        <a href="tel:+919643890962">+91 96438 90962</a>
+        <span>Noida &amp; Ghaziabad, NCR, India</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AdmitFlow AI. All rights reserved.</span>
+      <span>Founded by Javed Khan</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const leadsInput = document.getElementById('leadsInput');
+    const ticketInput = document.getElementById('ticketInput');
+    const leadsVal = document.getElementById('leadsVal');
+    const ticketVal = document.getElementById('ticketVal');
+    const recoveredOutput = document.getElementById('recoveredOutput');
+
+    function updateCalc() {
+      const leads = Number(leadsInput.value);
+      const ticket = Number(ticketInput.value);
+      const recovered = Math.round(leads * 0.01 * ticket);
+      leadsVal.textContent = leads;
+      ticketVal.textContent = '₹' + ticket.toLocaleString('en-IN');
+      recoveredOutput.textContent = '₹' + recovered.toLocaleString('en-IN');
+    }
+
+    if (leadsInput && ticketInput) {
+      leadsInput.addEventListener('input', updateCalc);
+      ticketInput.addEventListener('input', updateCalc);
+    }
+  </script>
+</body>
+</html>
