@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AdmitFlow AI | Managed Calling, Zero-Disruption AI CRM &amp; Marketing ROI Audit — Noida, NCR &amp; India</title>
-  <meta name="description" content="AdmitFlow AI is NOT just a CRM tool. Three pillars: (1) Managed Calling &amp; Follow-Up Desk with 5-min SLA and 3-attempt lead recovery, (2) Zero-Disruption AI Revenue CRM that works on top of your existing CRM and ads, (3) Marketing Spend vs Revenue ROI &amp; Agency Accountability Audit for Meta Ads, Google Ads and SEO — for healthcare, education, real estate and finance teams in Noida, NCR and India.">
+  <meta name="description" content="AdmitFlow AI is NOT just a CRM tool. Three pillars: (1) Managed Calling &amp; Follow-Up Desk with 5-min SLA and 3-attempt lead recovery, (2) Zero-Disruption AI Revenue CRM that works on top of your existing CRM and ads, (3) Marketing Spend vs. Revenue ROI Audit for Meta Ads, Google Ads and SEO — for healthcare, education, real estate and finance teams in Noida, NCR and India.">
   <link rel="canonical" href="https://admitflowai.in/">
   <meta name="robots" content="index, follow">
 
@@ -98,7 +98,72 @@
       --white: #ffffff;
       --border: #e5eaf2;
       --shadow: 0 18px 55px rgba(16, 35, 70, .09);
+      --red-tint: #fef2f2;
+      --red-border: #fecaca;
+      --green-tint: #ecfdf5;
+      --green-border: #a7f3d0;
     }
+
+    /* Comparison table styles — white card, Stripe-grade */
+    .comparison-table-wrap { overflow-x: auto; margin: 32px 0; }
+    .comparison-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 15px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.05); }
+    .comparison-table th,
+    .comparison-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .comparison-table thead th { background: #0f172a; color: #ffffff; font-weight: 700; font-size: 14px; letter-spacing: .3px; border-bottom: none; }
+    .comparison-table thead th:first-child { background: #0f172a; border-radius: 16px 0 0 0; }
+    .comparison-table thead th:last-child { border-radius: 0 16px 0 0; }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child { width: 30%; font-weight: 700; color: var(--navy); background: #fafbfd; }
+    .comparison-table tbody tr:last-child td { border-bottom: none; }
+    .comparison-table tbody tr:last-child td:first-child { border-radius: 0 0 0 16px; }
+    .comparison-table tbody tr:last-child td:last-child { border-radius: 0 0 0 0; }
+    .comparison-table tbody tr:hover td { background: #fafbff; }
+    .comparison-table .col-current { background: #fff5f5; color: #475569; }
+    .comparison-table .col-admitflow { background: #f0fdf4; color: #0f172a; font-weight: 600; }
+    .comparison-table .icon-current { color: #dc2626; font-weight: 800; margin-right: 8px; }
+    .comparison-table .icon-admitflow { color: #059669; font-weight: 800; margin-right: 8px; }
+    .comparison-table tfoot td { background: #0f172a; color: #ffffff; text-align: center; font-weight: 600; font-size: 14px; padding: 18px 24px; border-bottom: none; border-radius: 0 0 16px 16px; }
+    .comparison-table tfoot td strong { color: #ffffff; }
+    .summary-strip { display: none; }
+
+    /* Who We Are section styles — symmetric white cards */
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; align-items: stretch; }
+    .who-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 28px 16px; box-shadow: 0 10px 30px rgba(15,23,42,0.05); display: flex; flex-direction: column; }
+    .who-card h3 { font-size: 20px; color: var(--navy); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .who-card h3 .icon { font-size: 20px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
+    .who-card.we-are { border-top: 4px solid #10b981; }
+    .who-card.we-are h3 .icon { background: #ecfdf5; color: #047857; }
+    .who-card.we-are-not { border-top: 4px solid #ef4444; }
+    .who-card.we-are-not h3 .icon { background: #fef2f2; color: #b91c1c; }
+    .who-card ul { list-style: none; padding: 0; margin: 0; }
+    .who-card li { padding: 13px 2px; border-bottom: 1px solid #eef2f7; color: var(--text); font-size: 14px; line-height: 1.55; }
+    .who-card li:last-child { border-bottom: none; padding-bottom: 0; }
+    .who-card li:before { font-weight: 900; margin-right: 10px; display: inline-block; width: 18px; text-align: center; }
+    .who-card.we-are li:before { content: "✓"; color: #059669; }
+    .who-card.we-are-not li:before { content: "✗"; color: #dc2626; }
+
+    /* Engagement models */
+    .engagement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; align-items: start; }
+    @media (max-width: 850px) { .engagement-grid, .who-grid { grid-template-columns: 1fr; } }
+    .engagement-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 16px; transition: .2s; }
+    .engagement-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+    .engagement-card.featured { border: 1px solid var(--blue); box-shadow: 0 20px 50px #2563eb15; }
+    .engagement-card .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .engagement-card .tag { display: inline-block; background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+    .engagement-card .tag-best { display: inline-block; background: var(--blue); color: #fff; border: 1px solid var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+    .engagement-card h3 { font-size: 22px; color: var(--navy); margin-bottom: 8px; font-family: 'Manrope', sans-serif; }
+    .engagement-card .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .engagement-card .subtitle .best-for { color: var(--navy); font-weight: 700; }
+    .engagement-card .price-line { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 14px; }
+    .engagement-card ul { list-style: none; padding: 0; margin: 0 0 4px; }
+    .engagement-card li { padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: 14px; }
+    .engagement-card li:last-child { border-bottom: none; padding-bottom: 2px; }
+    .engagement-card li:before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 10px; }
+    .engagement-callout { margin-top: 28px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 20px 28px; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; text-align: center; }
+    .engagement-callout p { margin: 0; color: #1e3a5f; font-size: 14px; line-height: 1.6; max-width: 640px; }
+    .engagement-callout strong { color: var(--navy); }
+    .engagement-callout .btn { flex-shrink: 0; }
+    @media (max-width: 850px) { .engagement-callout { gap: 16px; padding: 24px 20px; } }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -414,17 +479,16 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Managed Calling · AI CRM · ROI Audit</span>
-          <h1>Not Just a CRM Tool. We Turn Your Enquiries Into <span>Booked Revenue.</span></h1>
+          <h1>Turn Your New Enquiries &amp; Old Unbooked Leads Into <span>Booked Revenue.</span></h1>
           <p class="hero-copy">
-            AdmitFlow AI is a complete 3-pillar revenue service for clinics, institutes,
-            real estate and finance businesses: our team calls every new lead within
-            5 minutes, our AI CRM works on top of your existing CRM and ads, and we
-            audit your Meta Ads, Google Ads and SEO spend against real conversions.
+            We combine 5-minute calling on every new enquiry with structured recovery of
+            your old unbooked leads — powered by our AI CRM and a Marketing Spend vs.
+            Revenue ROI Audit across Meta Ads, Google Ads &amp; SEO.
           </p>
           <div class="hero-points">
             <div class="hero-point"><strong>1 · Managed Calling Desk</strong>Every lead called in 5 min · 3-attempt recovery</div>
             <div class="hero-point"><strong>2 · AI Revenue CRM</strong>Works on top of your existing CRM &amp; ads — no replacement</div>
-            <div class="hero-point"><strong>3 · ROI &amp; Agency Audit</strong>Ad spend vs. real revenue, CPL, CPA &amp; follow-up leakage</div>
+            <div class="hero-point"><strong>3 · Marketing Spend vs. Revenue ROI Audit</strong>Ad spend vs. real revenue, CPL, CPA &amp; follow-up leakage</div>
           </div>
           <p class="not-crm">✓ No CRM replacement. ✓ No disruption. Keep your current CRM and ads — we add the people, follow-up discipline and accountability layer on top.</p>
           <div class="hero-actions">
@@ -488,12 +552,12 @@
           </article>
           <article class="pillar-card">
             <span class="pillar-num">PILLAR 3 · THE ACCOUNTABILITY</span>
-            <h3>Marketing Spend vs. Revenue ROI &amp; Agency Accountability Audit</h3>
-            <p>We track your <strong>Meta Ads, Google Ads and SEO spend</strong> against real conversions — so you see exactly what your marketing buys, and what your agency is (and isn't) delivering.</p>
+            <h3>Marketing Spend vs. Revenue ROI Audit</h3>
+            <p>We track your <strong>Meta Ads, Google Ads and SEO spend</strong> against real conversions — so you see exactly what your marketing buys, and what actually turns into revenue.</p>
             <ul>
               <li>CPL &amp; CPA by channel, campaign and branch</li>
               <li>Follow-up leakage: spend wasted on leads never called back</li>
-              <li>Agency accountability report — claims vs. recorded revenue</li>
+              <li>Which campaigns produced real revenue vs. wasted spend</li>
               <li>Clear monthly ROI summary for owners &amp; directors</li>
             </ul>
             <a class="pillar-link" href="#contact">Request the Free Audit →</a>
@@ -502,13 +566,86 @@
         <p class="not-crm" style="max-width:none;text-align:center">Together: faster response, smarter follow-up, and marketing accountability — one service, one monthly report.</p>
       </div>
     </section>
+    <section class="soft" id="who-we-are">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">OUR POSITIONING</span>
+          <h2>Who We Are vs. Who We Are Not</h2>
+          <p>We are explicit about our role — and about our limits. No hidden terms, no vague promises.</p>
+        </div>
+
+        <div class="who-grid">
+          <div class="who-card we-are">
+            <h3><span class="icon">✓</span>We Are</h3>
+            <ul>
+              <li>A dedicated revenue operations partner owning 5-minute speed-to-lead</li>
+              <li>Structured 3-attempt call + WhatsApp recovery on new &amp; old leads</li>
+              <li>Transparent marketing spend vs. booked revenue ROI accountability</li>
+            </ul>
+          </div>
+
+          <div class="who-card we-are-not">
+            <h3><span class="icon">✗</span>We Are Not</h3>
+            <ul>
+              <li>An ad agency that generates raw leads and disappears</li>
+              <li>A standalone software CRM you have to force your team to use</li>
+              <li>A generic call centre dialing numbers without scripts or tracking</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin:60px auto 32px;">
+          <span class="eyebrow">HOW TO ENGAGE</span>
+          <h2>Transparent Engagement Models</h2>
+          <p>Two ways to engage — both with a Free 7-Day Pilot on up to 50 unbooked leads under signed NDA.</p>
+        </div>
+
+        <div class="engagement-grid">
+          <article class="engagement-card">
+            <div class="tag-row">
+              <span class="tag">Plan A</span>
+            </div>
+            <h3>AI Revenue CRM + ROI Audit Layer</h3>
+            <p class="subtitle"><strong class="best-for">Best for:</strong> Businesses that already have their own calling team.</p>
+            <p class="price-line">Starting from ₹14,999/month · Customised by team size</p>
+            <ul>
+              <li>Zero-disruption AI CRM layer on your existing CRM</li>
+              <li>Daily 8 PM CEO WhatsApp Summary</li>
+              <li>SLA leakage alerts + Marketing ROI Audit (Meta + Google + SEO)</li>
+            </ul>
+          </article>
+
+          <article class="engagement-card featured">
+            <div class="tag-row">
+              <span class="tag">Plan B</span>
+              <span class="tag-best">Recommended</span>
+            </div>
+            <h3>Complete Managed Calling Desk + AI CRM + Monthly ROI Audit</h3>
+            <p class="subtitle"><strong class="best-for">Best for:</strong> Businesses that want us to handle calling completely.</p>
+            <p class="price-line">Starting from ₹29,999/month · Customised by lead volume</p>
+            <ul>
+              <li>Dedicated calling team with 5-min SLA</li>
+              <li>3-attempt recovery on new + old leads</li>
+              <li>Full AI CRM + Daily CEO summary</li>
+              <li>Monthly true CPL/CPA &amp; revenue audit</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="engagement-callout">
+          <p><strong>Every engagement begins with a Free 7-Day Pilot on up to 50 unbooked leads under signed NDA.</strong> You pay only if we deliver ≥ 85% SLA calling discipline, full call &amp; WhatsApp disposition logs, and clear recovered follow-up opportunities.</p>
+          <a class="btn" href="#contact">Start Free 7-Day Pilot →</a>
+        </div>
+      </div>
+    </section>
+
 
     <section id="industries">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Who we help</span>
           <h2>Built for enquiry-driven businesses</h2>
-          <p>Different industries have different customer journeys. Our platform helps teams monitor the important steps from first enquiry to final conversion.</p>
+          <p>Different industries have different customer journeys. Our trained calling desk and AI CRM manage every step from first enquiry to final booking.</p>
         </div>
 
         <div class="industry-grid-4">
@@ -560,46 +697,61 @@
       </div>
     </section>
 
-    <section class="soft" id="platform">
-      <div class="container split">
-        <div>
-          <span class="eyebrow">The intelligence layer</span>
-          <h2>Your existing CRM shows leads. We help you understand what needs attention.</h2>
-          <p>AdmitFlow AI is designed as a business intelligence layer that can work alongside your existing processes. The goal is not to force every team to change its entire system.</p>
-          <ul class="check-list">
-            <li>Monitor enquiries and follow-up status</li>
-            <li>Highlight overdue and inactive opportunities</li>
-            <li>View team and branch-level performance</li>
-            <li>Identify gaps in the customer journey</li>
-            <li>Help managers decide what to act on next</li>
-          </ul>
-        </div>
-        <div class="mini-panel">
-          <h3>Example: Opportunities needing attention</h3>
-          <div class="task"><span>New enquiry without follow-up</span><span>Review</span></div>
-          <div class="task"><span>Appointment not confirmed</span><span>Review</span></div>
-          <div class="task"><span>High-intent lead inactive</span><span>Review</span></div>
-          <div class="task"><span>Site visit feedback pending</span><span>Review</span></div>
-          <div class="task"><span>Manager review required</span><span>Review</span></div>
-          <p style="font-size:11px;color:#b9c7dc;margin-top:15px">Illustrative workflow. Actual alerts depend on configuration and available data.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
+    <section id="comparison" class="soft">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">What the platform focuses on</span>
-          <h2>From scattered enquiries to clear business visibility</h2>
-          <p>Bring important business activity into one place and help teams focus on the next action.</p>
+          <span class="eyebrow">Side-by-side comparison</span>
+          <h2>Your Current Setup vs. AdmitFlow AI</h2>
+          <p>Same CRM, same ads, same team — but with the follow-up discipline and ROI visibility that turn enquiries into booked revenue.</p>
         </div>
-        <div class="feature-grid">
-          <article class="card"><div class="card-icon">📥</div><h3>Lead Intelligence</h3><p>Understand enquiry sources, lead status, ownership and movement through your sales process.</p></article>
-          <article class="card"><div class="card-icon">⏰</div><h3>Follow-up Monitoring</h3><p>Spot pending follow-ups and opportunities that may be getting overlooked.</p></article>
-          <article class="card"><div class="card-icon">📊</div><h3>Management Dashboard</h3><p>Get a clearer view of team activity, pipeline stages and operational performance.</p></article>
-          <article class="card"><div class="card-icon">🔎</div><h3>Revenue Leakage Signals</h3><p>Identify possible gaps between enquiries, appointments, visits and conversions.</p></article>
-          <article class="card"><div class="card-icon">👥</div><h3>Team Accountability</h3><p>Understand lead ownership and pending actions across teams and branches.</p></article>
-          <article class="card"><div class="card-icon">🤖</div><h3>AI-assisted Insights</h3><p>Build towards smarter recommendations using business rules and connected data.</p></article>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table" aria-label="Comparison of your current setup versus AdmitFlow AI">
+            <thead>
+              <tr>
+                <th scope="col">Comparison Area</th>
+                <th scope="col">Your Current Setup</th>
+                <th scope="col">With AdmitFlow AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>First Response Time</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>Typically hours or next-day callback</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>≤ 5 Minutes SLA</td>
+              </tr>
+              <tr>
+                <td>Follow-up Discipline</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>1 call then forgotten / irregular</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>3-Attempt Structured Recovery (Call + WhatsApp)</td>
+              </tr>
+              <tr>
+                <td>Old / Unbooked Leads</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>Mostly ignored or randomly dialled</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>Systematic recovery + daily tracking</td>
+              </tr>
+              <tr>
+                <td>Marketing Accountability</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>Agency gives click / CPL reports</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>True CPL, CPA &amp; Revenue matched to bookings</td>
+              </tr>
+              <tr>
+                <td>Owner Visibility</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>Scattered Excel / CRM + WhatsApp groups</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>Daily 8:00 PM CEO WhatsApp Summary</td>
+              </tr>
+              <tr>
+                <td>System Change</td>
+                <td class="col-current"><span class="icon-current" aria-hidden="true">✕</span>Need to change CRM or add new tools</td>
+                <td class="col-admitflow"><span class="icon-admitflow" aria-hidden="true">✓</span>Zero disruption — works on top of your existing CRM &amp; ads</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3"><strong>Result:</strong> Faster response + disciplined follow-up + clear ROI visibility — without replacing anything you already use.</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
       </div>
     </section>
@@ -607,14 +759,14 @@
     <section class="soft" id="how-it-works">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Simple approach</span>
+          <span class="eyebrow">Your first 7 days</span>
           <h2>How it works</h2>
-          <p>Start with your current enquiry process. Identify gaps. Build better visibility.</p>
+          <p>A free 7-day pilot under signed NDA — on up to 50 old or unbooked leads. Zero changes to your current CRM.</p>
         </div>
         <div class="steps-grid">
-          <article class="card"><div class="card-icon">01</div><h3>Understand your process</h3><p>We learn how your business receives enquiries, manages follow-ups and tracks conversions.</p></article>
-          <article class="card"><div class="card-icon">02</div><h3>Review your data</h3><p>We assess available data and identify what can be tracked and monitored.</p></article>
-          <article class="card"><div class="card-icon">03</div><h3>Improve visibility</h3><p>Configure relevant dashboards, alerts and workflows for your business team.</p></article>
+          <article class="card"><div class="card-icon">01</div><h3>Day 1 · NDA &amp; Lead Handover</h3><p>Share up to 50 old or unbooked leads under signed NDA — zero changes to your current CRM.</p></article>
+          <article class="card"><div class="card-icon">02</div><h3>Days 2–6 · 5-Min SLA &amp; 3-Attempt Calling</h3><p>Trained callers run structured call + WhatsApp recovery and log every outcome live.</p></article>
+          <article class="card"><div class="card-icon">03</div><h3>Day 7 · Pilot Recovery &amp; Disposition Report</h3><p>Review exact calls connected, appointments or site visits booked, and clear reasons why remaining leads stalled — with optional monthly ROI audit available post-pilot.</p></article>
         </div>
       </div>
     </section>
@@ -623,7 +775,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Marketing Spend vs. Revenue ROI</span>
-          <h2>Marketing Spend vs. Revenue ROI &amp; Agency Accountability Audit</h2>
+          <h2>Marketing Spend vs. Revenue ROI Audit</h2>
           <p>We track every rupee you spend on Meta Ads, Google Ads and SEO against actual conversions — so you stop paying for clicks that never became customers.</p>
         </div>
         <div class="roi-grid">
@@ -649,7 +801,7 @@
           <div class="task"><span>Which channel actually produced revenue this month?</span><span class="roi-badge">Channel ROI</span></div>
           <div class="task"><span>What did each real customer cost us (CPA)?</span><span class="roi-badge">True CPA</span></div>
           <div class="task"><span>How many paid leads were never called back?</span><span class="roi-badge">Leakage</span></div>
-          <div class="task"><span>Did the agency deliver what it reported?</span><span class="roi-badge">Verified</span></div>
+          <div class="task"><span>Which campaigns produced real revenue vs. wasted spend?</span><span class="roi-badge">Verified</span></div>
           <p style="font-size:12px;color:#b9c7dc;margin-top:14px">Free with the audit — we reconcile ad-platform numbers with your CRM outcomes before you scale spend.</p>
           <a class="btn roi-cta" href="#contact">Request the Free ROI Audit →</a>
         </div>
@@ -660,7 +812,7 @@
       <div class="container">
         <div class="cta">
           <h2>Make every business enquiry count.</h2>
-          <p>See how better lead visibility and follow-up monitoring could fit into your business process.</p>
+          <p>Let our calling desk recover your unbooked enquiries and respond to every new lead within 5 minutes — starting with a zero-risk 7-day pilot.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
             <a class="btn" href="#contact">Request a Platform Demo →</a>
             <a class="btn" href="https://app.admitflowai.in" target="_blank" rel="noopener noreferrer">CRM Demo ↗</a>
